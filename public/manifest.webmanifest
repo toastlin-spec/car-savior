@@ -1,0 +1,11 @@
+{
+  "name": "車主救星",
+  "short_name": "車主救星",
+  "description": "前檔玻璃被石頭打到？找附近 5–10 公里內的修補店，一鍵撥號、導航。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B2545",
+  "theme_color": "#0B2545",
+  "lang": "zh-TW",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

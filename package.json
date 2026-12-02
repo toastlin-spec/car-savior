@@ -1,0 +1,31 @@
+{
+  "name": "car-savior",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data": "node scripts/csv-to-json.mjs data/shops-glass.csv src/data/shops.json"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/geolocation": "^9.0.0",
+    "@vis.gl/react-google-maps": "^1.10.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
+    "@types/google.maps": "^3.67.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}
