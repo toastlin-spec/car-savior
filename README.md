@@ -45,12 +45,14 @@ npm run data
 
 ## 設定 Google Maps（你的 Google Cloud 帳號）
 
+> 圖文逐步教學（含常見錯誤對照）：[docs/google-maps-setup.md](docs/google-maps-setup.md)
+
 1. [Google Cloud Console](https://console.cloud.google.com/) → 建立專案（例如 `car-savior`）→ 綁定帳單帳戶。
 2. 「API 和服務 → 程式庫」啟用：
    - **Maps JavaScript API**（地圖）
    - **Places API (New)**（地址自動完成）
 3. 「API 和服務 → 憑證」→ 建立 API 金鑰，並設定限制：
-   - **應用程式限制**：網站（HTTP referrer），加入 `http://localhost:5173/*` 和正式網址（例如 `https://<你的帳號>.github.io/*`）
+   - **應用程式限制**：網站（HTTP referrer），加入 `http://localhost:5173/*` 和正式網址（例如 `https://toastlin-spec.github.io/*`）
    - **API 限制**：只勾上面兩個 API
 4. （建議）「Google Maps Platform → 地圖管理」建立一個 **Map ID**（JavaScript、向量），填到 `VITE_GOOGLE_MAPS_MAP_ID`；不填時使用 `DEMO_MAP_ID`，僅供開發。
 5. 「帳單 → 預算與快訊」設定每月預算警示（例如 NT$300），避免意外費用。
@@ -63,7 +65,7 @@ npm run data
 
 1. Repo → Settings → Pages → Source 選 **GitHub Actions**
 2. Repo → Settings → Secrets and variables → Actions → 新增 `VITE_GOOGLE_MAPS_API_KEY`（選填 `VITE_GOOGLE_MAPS_MAP_ID`）
-3. 推送後網址為 `https://<你的帳號>.github.io/car-savior/`，記得加進金鑰的網址限制
+3. 推送後網址為 https://toastlin-spec.github.io/car-savior/，記得加進金鑰的網址限制
 
 ## 架構
 
