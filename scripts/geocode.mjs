@@ -1,8 +1,10 @@
 // 用 Google Places API (New) 文字搜尋，幫沒有座標的店家找位置。
 // 結果存在 data/geocode-cache.json（已查過的不會重查），再由 npm run data 合併進 App 資料。
 //
-// 用法：npm run geocode            查詢所有缺座標的店家
-//       npm run geocode -- --limit 5   只查前 5 筆（試跑）
+// 用法：npm run geocode                 查詢所有缺座標的店家
+//       npm run geocode -- --limit 5     只查前 5 筆（試跑）
+//       npm run geocode -- --refresh     重查超過 20 天的座標（Google 條款：座標最多保存 30 天）
+//       npm run geocode -- --refresh 0   全部重查
 // 金鑰：在雲端環境由 Network secret 自動帶入 X-Goog-Api-Key；
 //       在自己電腦執行時，設定環境變數 GOOGLE_PLACES_API_KEY。
 //
@@ -26,6 +28,7 @@ if ((process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_US
 
 const REVIEW = 'data/geocode-review.csv';
 const ENDPOINT = 'https://places.googleapis.com/v1/places:searchText';
+const DETAILS = 'https://places.googleapis.com/v1/places/';
 // 只要 Pro 等級欄位（位置、名稱、地址、營業狀態），不抓評分，費用較低
 const FIELD_MASK = 'places.id,places.displayName,places.formattedAddress,places.location,places.businessStatus';
 const SOURCES = [
@@ -35,7 +38,14 @@ const SOURCES = [
 const NOT_A_PLACE = new Set(['24h救援', '原廠救援', '官方救援']);
 
 const args = process.argv.slice(2);
-const limit = args.includes('--limit') ? Number(args[args.indexOf('--limit') + 1]) : Infinity;
+const argValue = (flag, fallback) => {
+  const i = args.indexOf(flag);
+  if (i < 0) return null;
+  const v = Number(args[i + 1]);
+  return Number.isFinite(v) ? v : fallback;
+};
+const limit = argValue('--limit', Infinity) ?? Infinity;
+const refreshDays = argValue('--refresh', 20);
 const cache = existsSync(CACHE) ? JSON.parse(readFileSync(CACHE, 'utf8')) : {};
 const decisions = loadDecisions();
 const today = () => new Date().toISOString().slice(0, 10);
@@ -73,17 +83,32 @@ function score(row, place) {
   return { confidence, nameSim: Math.round(nameSim * 100) / 100, countyOk, roadOk, numberOk };
 }
 
-async function searchText(textQuery) {
-  const headers = { 'Content-Type': 'application/json', 'X-Goog-FieldMask': FIELD_MASK };
+const headersFor = (fieldMask) => {
+  const headers = { 'Content-Type': 'application/json', 'X-Goog-FieldMask': fieldMask };
   if (process.env.GOOGLE_PLACES_API_KEY) headers['X-Goog-Api-Key'] = process.env.GOOGLE_PLACES_API_KEY;
+  return headers;
+};
+
+async function searchText(textQuery) {
   const res = await fetch(ENDPOINT, {
     method: 'POST',
-    headers,
+    headers: headersFor(FIELD_MASK),
     body: JSON.stringify({ textQuery, languageCode: 'zh-TW', regionCode: 'TW', pageSize: 3 }),
   });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(`HTTP ${res.status}：${body?.error?.message ?? JSON.stringify(body).slice(0, 200)}`);
   return body.places ?? [];
+}
+
+/** 用 place_id 取最新的位置與營業狀態；Google 已移除這個地點時回傳 null */
+async function placeDetails(placeId) {
+  const res = await fetch(`${DETAILS}${encodeURIComponent(placeId)}?languageCode=zh-TW&regionCode=TW`, {
+    headers: headersFor(FIELD_MASK.replace(/places\./g, '')),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (res.status === 404 || (res.status === 400 && /not found|invalid/i.test(body?.error?.message ?? ''))) return null;
+  if (!res.ok) throw new Error(`HTTP ${res.status}：${body?.error?.message ?? JSON.stringify(body).slice(0, 200)}`);
+  return body;
 }
 
 const cleanAddress = (row) => {
@@ -101,14 +126,54 @@ for (const src of SOURCES) {
   }
 }
 
+/* ---------- 0. 重查過期的座標（--refresh） ---------- */
+let blocked = false;
+if (refreshDays != null) {
+  const cutoff = Date.now() - refreshDays * 86400000;
+  const stale = rows.filter(({ key }) => cache[key] && Date.parse(cache[key].fetchedAt) <= cutoff).slice(0, limit);
+  console.log(`重查 ${refreshDays} 天前（含）的座標：${stale.length} 筆`);
+  let refreshed = 0, requeue = 0;
+  for (const { key, row } of stale) {
+    const c = cache[key];
+    if (!isAccepted(key, c, decisions) || !c.placeId) {
+      // 沒採用 Google 的：整筆重查（地址推算也一起重查）
+      delete cache[key];
+      requeue++;
+      continue;
+    }
+    try {
+      const p = await placeDetails(c.placeId);
+      if (!p) {
+        console.log(`[已移除] ${row['店名']}：Google 已找不到這個地點，改用店名重新查`);
+        delete cache[key];
+        requeue++;
+      } else {
+        Object.assign(c, {
+          matchedName: p.displayName?.text ?? c.matchedName, matchedAddress: p.formattedAddress ?? c.matchedAddress,
+          lat: p.location?.latitude ?? null, lng: p.location?.longitude ?? null,
+          businessStatus: p.businessStatus ?? null, fetchedAt: today(),
+        });
+        delete c.addressGeo;
+        refreshed++;
+        if (c.businessStatus !== 'OPERATIONAL') console.log(`[${c.businessStatus}] ${row['店名']}`);
+      }
+    } catch (e) {
+      console.error(`✗ ${row['店名']}：${e.message}`);
+      if (/HTTP (401|403)/.test(e.message)) { console.error('金鑰沒有帶到或沒有權限，先停止。'); blocked = true; break; }
+    }
+    save();
+    await pause();
+  }
+  console.log(`已更新 ${refreshed} 筆；${requeue} 筆改為重新查詢\n`);
+}
+
 /* ---------- 1. 用店名＋地址查 Google 店家 ---------- */
 const todo = rows.filter(({ key }) => !cache[key]);
 console.log(`需要查詢 ${todo.length} 筆${Number.isFinite(limit) ? `（本次只查 ${Math.min(limit, todo.length)} 筆）` : ''}`);
 
 const RANK = { high: 3, medium: 2, low: 1 };
 let done = 0;
-let blocked = false;
-for (const { key, row } of todo.slice(0, limit)) {
+for (const { key, row } of (blocked ? [] : todo.slice(0, limit))) {
   const textQuery = `${row['店名']} ${cleanAddress(row)}`.trim();
   try {
     const places = await searchText(textQuery);

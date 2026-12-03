@@ -20,7 +20,7 @@ describe('地址比對', () => {
 });
 
 describe('是否採用 Google 比對', () => {
-  const entry = { placeId: 'A', confidence: 'high' };
+  const entry = { placeId: 'A', confidence: 'high', lat: 25, lng: 121 };
   it('沒有人工判斷時看信心', () => {
     expect(isAccepted('k', entry, {})).toBe(true);
     expect(isAccepted('k', { ...entry, confidence: 'medium' }, {})).toBe(true);
@@ -30,6 +30,9 @@ describe('是否採用 Google 比對', () => {
   it('人工判斷優先', () => {
     expect(isAccepted('k', entry, { k: { decision: 'reject' } })).toBe(false);
     expect(isAccepted('k', { ...entry, confidence: 'low' }, { k: { decision: 'accept', placeId: 'A' } })).toBe(true);
+  });
+  it('沒有座標（例如 Google 已移除地點）就不採用', () => {
+    expect(isAccepted('k', { ...entry, lat: null }, {})).toBe(false);
   });
   it('Google 換了一家（place_id 不同）時，舊判斷失效', () => {
     expect(isAccepted('k', { ...entry, placeId: 'B', confidence: 'low' }, { k: { decision: 'accept', placeId: 'A' } })).toBe(false);

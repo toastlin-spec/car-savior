@@ -40,7 +40,7 @@ export const loadDecisions = () => (existsSync(DECISIONS) ? JSON.parse(readFileS
  * 人工判斷優先，但只在 Google 回傳的仍是當時判斷的那個 place_id 時才算數；否則看信心高低。
  */
 export function isAccepted(key, entry, decisions) {
-  if (!entry || entry.confidence === 'none') return false;
+  if (!entry || entry.confidence === 'none' || entry.lat == null) return false;
   const d = decisions[key];
   if (d && (!d.placeId || d.placeId === entry.placeId)) return d.decision === 'accept';
   return entry.confidence === 'high' || entry.confidence === 'medium';

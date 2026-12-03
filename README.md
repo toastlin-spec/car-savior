@@ -86,7 +86,15 @@ npm run data
 
 只有採用的比對才會帶入 Google 營業狀態：「永久歇業」不列出，「暫時歇業」排在營業中後面並提醒先致電。
 
-依 Google 條款，座標最多快取 30 天，`place_id` 可永久保存。2026-12-03 查詢的座標請在 **2027-01-02 前**刪掉 `data/geocode-cache.json` 後重查（人工判斷會保留）。
+依 Google 條款，座標最多快取 30 天，`place_id` 可永久保存。2026-12-03 查詢的座標請在 **2027-01-02 前**重查：
+
+```bash
+npm run geocode -- --refresh --limit 3   # 先試 3 筆
+npm run geocode -- --refresh             # 重查 20 天以上的座標
+npm run data
+```
+
+採用 Google 的店家用 place_id 取最新位置與營業狀態（Place Details）；Google 已移除的地點、以及用地址推算的店家會整筆重新查詢。人工判斷會保留。
 
 ## 設定 Google Maps（你的 Google Cloud 帳號）
 
