@@ -1,4 +1,6 @@
-import type { Filters, LatLng, ServiceType, Shop, ShopResult } from '../types';
+import type { Filters, LatLng, ServiceType, Shop } from '../types';
+import type { OpenStatus } from './hours';
+import { isNight, openStatus, parseHours } from './hours';
 
 const EARTH_RADIUS_KM = 6371;
 const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -14,12 +16,31 @@ export function distanceKm(a: LatLng, b: LatLng): number {
 
 export const HIGH_RATING = 4.5;
 export const EXPAND_RADIUS_KM = 20;
+/** 夜間 24 小時店面很少，搜尋範圍放寬到 30 公里 */
+export const NIGHT_24H_RADIUS_KM = 30;
 export const PAGE_SIZE = 20;
 
-export function matchesFilters(shop: Shop, f: Filters): boolean {
+export interface ShopResult {
+  shop: Shop;
+  distanceKm: number;
+  status: OpenStatus;
+  /** 超出原本半徑、因為夜間 24 小時才列入 */
+  beyondRadius?: boolean;
+}
+
+const hoursCache = new Map<string, ReturnType<typeof parseHours>>();
+export function statusOf(shop: Shop, now: Date): OpenStatus {
+  if (shop.open24h !== 'no' && !shop.hours) return openStatus(parseHours('24小時'), now);
+  if (!hoursCache.has(shop.id)) hoursCache.set(shop.id, parseHours(shop.hours));
+  return openStatus(hoursCache.get(shop.id) ?? null, now);
+}
+
+export function matchesFilters(shop: Shop, f: Filters, status?: OpenStatus): boolean {
   if (f.onsite && !shop.onsite) return false;
   if (f.hasPrice && shop.priceFrom == null) return false;
   if (f.highRating && (shop.rating == null || shop.rating < HIGH_RATING)) return false;
+  if (f.open24h && shop.open24h === 'no') return false;
+  if (f.openNow && !(status && (status.state === 'open' || status.state === 'closing'))) return false;
   return true;
 }
 
@@ -35,11 +56,17 @@ export function weightedRating(shop: Shop): number {
   return (shop.rating * n + PRIOR_RATING * PRIOR_COUNT) / (n + PRIOR_COUNT);
 }
 
+/** 營業中 → 時間未知 → 已打烊 */
+const STATUS_GROUP = { open: 0, closing: 0, unknown: 1, closed: 2 } as const;
+
 /**
- * 排序：距離優先。以 1 公里為一級距，同一級距內評分高、有公開價者在前，最後再比距離。
- * 這樣「近一點點但評分低」不會永遠壓過「稍遠但評分高」，距離仍是第一順位。
+ * 排序：先看營業狀態（營業中優先），再看距離。
+ * 距離以 1 公里為一級距，同一級距內評分高、有公開價者在前，最後再比距離。
  */
 export function compareResults(a: ShopResult, b: ShopResult): number {
+  const ga = STATUS_GROUP[a.status.state];
+  const gb = STATUS_GROUP[b.status.state];
+  if (ga !== gb) return ga - gb;
   const bandA = Math.floor(a.distanceKm);
   const bandB = Math.floor(b.distanceKm);
   if (bandA !== bandB) return bandA - bandB;
@@ -57,44 +84,73 @@ export interface SearchResult {
   /** 原本半徑內沒有店家、自動放寬時為放寬後的半徑 */
   expandedToKm: number | null;
   radiusKm: number;
+  night: boolean;
   /** 推定所在縣市（最近一間有座標店家的縣市） */
   nearestCounty: string | null;
   /** 同縣市但沒有座標、無法算距離的店家 */
   unlocated: Shop[];
+  /** 到場救援（依服務縣市）、原廠救援、官方專線 */
+  rescue: Shop[];
+  oem: Shop[];
+  hotline: Shop[];
 }
 
+const isOpenish = (s: OpenStatus) => s.state === 'open' || s.state === 'closing';
+
 export function searchShops(
-  shops: Shop[],
+  allShops: Shop[],
   origin: LatLng,
-  opts: { service: ServiceType; radiusKm: number; filters: Filters },
+  opts: { service: ServiceType; radiusKm: number; filters: Filters; now?: Date },
 ): SearchResult {
-  const ofService = shops.filter((s) => s.services.includes(opts.service));
-  const located: ShopResult[] = ofService
-    .filter((s): s is Shop & LatLng => s.lat != null && s.lng != null)
-    .map((s) => ({ shop: s, distanceKm: distanceKm(origin, s) }));
+  const now = opts.now ?? new Date();
+  const night = isNight(now);
+  const ofService = allShops.filter((s) => s.services.includes(opts.service));
+  const places = ofService.filter((s) => s.kind === 'shop' && s.businessStatus !== 'CLOSED_PERMANENTLY');
 
-  const nearest = located.reduce<ShopResult | null>(
-    (best, r) => (!best || r.distanceKm < best.distanceKm ? r : best),
-    null,
-  );
-  const nearestCounty = nearest?.shop.county ?? null;
+  // 推定縣市：用所有服務、所有種類中最近的有座標點
+  let nearestCounty: string | null = null;
+  let best = Infinity;
+  for (const s of allShops) {
+    if (s.lat == null || s.lng == null || s.county === '全台') continue;
+    const d = distanceKm(origin, { lat: s.lat, lng: s.lng });
+    if (d < best) {
+      best = d;
+      nearestCounty = s.county;
+    }
+  }
 
-  const filtered = located.filter((r) => matchesFilters(r.shop, opts.filters));
+  const located: ShopResult[] = places
+    .filter((s) => s.lat != null && s.lng != null)
+    .map((s) => ({ shop: s, distanceKm: distanceKm(origin, { lat: s.lat!, lng: s.lng! }), status: statusOf(s, now) }))
+    .filter((r) => matchesFilters(r.shop, opts.filters, r.status));
+
   let radius = opts.radiusKm;
-  let results = filtered.filter((r) => r.distanceKm <= radius);
+  const within = (r: ShopResult) =>
+    r.distanceKm <= radius ||
+    // 夜間：24 小時店面放寬到 30 公里
+    (night && r.shop.open24h !== 'no' && isOpenish(r.status) && r.distanceKm <= NIGHT_24H_RADIUS_KM);
+  let results = located.filter(within);
   let expandedToKm: number | null = null;
   if (results.length === 0 && radius < EXPAND_RADIUS_KM) {
     radius = EXPAND_RADIUS_KM;
-    results = filtered.filter((r) => r.distanceKm <= radius);
+    results = located.filter(within);
     expandedToKm = EXPAND_RADIUS_KM;
   }
-  results.sort(compareResults);
+  results = results.map((r) => (r.distanceKm > radius ? { ...r, beyondRadius: true } : r)).sort(compareResults);
 
   const unlocated = nearestCounty
-    ? ofService.filter((s) => s.lat == null && s.county === nearestCounty && matchesFilters(s, opts.filters))
+    ? places.filter((s) => s.lat == null && s.county === nearestCounty && matchesFilters(s, opts.filters, statusOf(s, now)))
     : [];
 
-  return { results, expandedToKm, radiusKm: opts.radiusKm, nearestCounty, unlocated };
+  const inArea = (s: Shop) => !!s.serviceArea && (s.serviceArea.includes('全台') || (!!nearestCounty && s.serviceArea.includes(nearestCounty)));
+  // 在地救援排前面，全台性的排後面
+  const rescue = ofService
+    .filter((s) => s.kind === 'rescue' && inArea(s))
+    .sort((a, b) => Number(a.serviceArea!.includes('全台')) - Number(b.serviceArea!.includes('全台')));
+  const oem = ofService.filter((s) => s.kind === 'oem');
+  const hotline = ofService.filter((s) => s.kind === 'hotline');
+
+  return { results, expandedToKm, radiusKm: opts.radiusKm, night, nearestCounty, unlocated, rescue, oem, hotline };
 }
 
 /**
@@ -127,6 +183,7 @@ export const COUNTY_SEATS: Record<string, LatLng> = {
 export function countyCenters(shops: Shop[]): { county: string; center: LatLng }[] {
   const acc = new Map<string, { lat: number; lng: number; n: number }>();
   for (const s of shops) {
+    if (s.county === '全台') continue;
     const a = acc.get(s.county) ?? { lat: 0, lng: 0, n: 0 };
     if (s.lat != null && s.lng != null) {
       a.lat += s.lat;

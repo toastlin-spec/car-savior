@@ -1,23 +1,23 @@
-import type { Filters } from '../types';
+import type { FilterKey, Filters, ServiceType } from '../types';
+import { SERVICES } from '../types';
 import { HIGH_RATING } from '../lib/geo';
 
 interface Props {
+  service: ServiceType;
   radiusKm: 5 | 10;
   filters: Filters;
   onRadius: (r: 5 | 10) => void;
   onFilters: (f: Filters) => void;
 }
 
-export function FilterBar({ radiusKm, filters, onRadius, onFilters }: Props) {
-  const chip = (key: keyof Filters, label: string) => (
-    <button
-      className={`chip${filters[key] ? ' chip--on' : ''}`}
-      aria-pressed={filters[key]}
-      onClick={() => onFilters({ ...filters, [key]: !filters[key] })}
-    >
-      {label}
-    </button>
-  );
+export function FilterBar({ service, radiusKm, filters, onRadius, onFilters }: Props) {
+  const LABELS: Record<FilterKey, string> = {
+    onsite: SERVICES[service].onsiteLabel,
+    hasPrice: '有公開價',
+    highRating: `${HIGH_RATING} 星以上`,
+    openNow: '營業中',
+    open24h: '24 小時',
+  };
   return (
     <div className="filter-bar">
       <div className="segmented" role="group" aria-label="搜尋半徑">
@@ -28,9 +28,16 @@ export function FilterBar({ radiusKm, filters, onRadius, onFilters }: Props) {
         ))}
       </div>
       <div className="chips">
-        {chip('onsite', '可到府')}
-        {chip('hasPrice', '有公開價')}
-        {chip('highRating', `${HIGH_RATING} 星以上`)}
+        {SERVICES[service].filters.map((key) => (
+          <button
+            key={key}
+            className={`chip${filters[key] ? ' chip--on' : ''}`}
+            aria-pressed={filters[key]}
+            onClick={() => onFilters({ ...filters, [key]: !filters[key] })}
+          >
+            {LABELS[key]}
+          </button>
+        ))}
       </div>
     </div>
   );

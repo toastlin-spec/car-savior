@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "data": "node scripts/csv-to-json.mjs data/shops-glass.csv src/data/shops.json"
+    "data": "node scripts/build-data.mjs",
+    "geocode": "node scripts/geocode.mjs"
   },
   "dependencies": {
     "@capacitor/core": "^9.0.0",

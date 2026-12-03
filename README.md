@@ -1,13 +1,21 @@
 # 車主救星（Car Savior）
 
-前檔玻璃在高速公路上被小石頭打到？輸入所在地或直接定位，就能列出 **5–10 公里內**的玻璃修補店家，含評分、起價、電話，一鍵撥號、一鍵導航。
-之後會再加入**補胎・爆胎救援**店家。
+開車在陌生地方遇到麻煩時，輸入所在地或直接定位，就能列出 **5–10 公里內**的店家，含評分、價格、營業狀態、電話，一鍵撥號、一鍵導航。
+
+- **前檔玻璃修補**：被小石頭打到的小裂痕（50 元硬幣大小以內）
+- **補胎・爆胎救援**：附近補胎店、24 小時到場救援、原廠道路救援，以及「高速公路上爆胎」的安全步驟
 
 目前是**網頁版原型（PWA）**，同一份程式碼之後用 Capacitor 包成 iOS／Android App 上架。
 
 | 首頁 | 搜尋結果 | 店家資訊 | 能不能修？ |
 |---|---|---|---|
 | ![](docs/screenshots/1-home.png) | ![](docs/screenshots/2-results.png) | ![](docs/screenshots/3-shop.png) | ![](docs/screenshots/4-self-check.png) |
+
+**補胎模式**
+
+| 你在哪裡？ | 白天結果 | 夜間結果 | 夜間到場救援 | 高速公路上 | 能不能補？ |
+|---|---|---|---|---|---|
+| ![](docs/screenshots/6-tire-home.png) | ![](docs/screenshots/7-tire-results-day.png) | ![](docs/screenshots/9-tire-results-night.png) | ![](docs/screenshots/10-tire-rescue-night.png) | ![](docs/screenshots/11-tire-highway.png) | ![](docs/screenshots/12-tire-check.png) |
 
 > 截圖為「未設定 Google 金鑰」模式；設定金鑰後，搜尋結果頁上方（手機）或右側（電腦）會出現 Google 地圖、半徑圓圈與編號標記。
 
@@ -23,6 +31,17 @@
 - **能不能修？自我檢查**：4 個問題 → 可修補／現場評估／建議更換，附行情價
 - **應急提示**、行車安全提醒、深色模式、手機優先版面
 
+### 補胎模式另外有
+
+- **先問「你在哪裡？」**：在高速公路上 → 安全步驟（雙黃燈、到護欄外、車後 100 公尺三角架、記里程牌）＋ 1968／110 ＋原廠救援；一般道路 → 找附近補胎店
+- **營業狀態**：依店家營業時間即時顯示「營業中・到 21:00／即將打烊／已打烊・明天 09:00 開」（台北時間），營業中的排前面，已打烊的收合
+- **夜間模式（22:00–06:00）**：24 小時店家放寬到 30 公里、提醒先問價；附近沒有營業中的店時，預設打開「到場救援」分頁
+- **三個分頁**：店面／到場救援（依服務縣市）／原廠專線（Toyota、Lexus、Honda、Kia、Benz）
+- **24 小時標示分級**：查證過的顯示「24 小時」，店家自稱的顯示「24h・店家自稱，先致電」
+- **提醒**：暫時歇業、停業傳聞、報價爭議以中性文字提醒「出發前先致電確認」
+- **能不能補？**：5 個問題（位置、大小、鼓包、是否沒氣硬開、補過幾次）→ 可以補／到店評估／建議換胎；建議換胎時仍列出附近輪胎行
+- **行情參考**：外補 NT$100–300、內補 NT$300–600、蘑菇釘 NT$400–800 以上
+
 ## 開發
 
 ```bash
@@ -35,13 +54,33 @@ npm run build          # 輸出到 dist/
 
 ### 更新店家資料
 
-店家清單是 `data/shops-glass.csv`（與 Excel 清單同欄位）。修改後執行：
+| 檔案 | 內容 |
+|---|---|
+| `data/shops-glass.csv` | 玻璃修補店家（與 Excel 清單同欄位） |
+| `data/shops-tire.csv` | 補胎店家與救援（`類型` 欄：店面／24h救援／原廠救援／官方救援） |
+| `data/geocode-cache.json` | 用 Google 補上的座標（`npm run geocode` 產生） |
+
+修改後執行：
 
 ```bash
 npm run data
 ```
 
-會重新產生 `src/data/shops.json`。**沒有經緯度的店家不會出現在半徑搜尋**，只會列在「同縣市其他店家」。
+會合併成 `src/data/shops.json`。**沒有經緯度的店家不會出現在半徑搜尋**，只會列在「同縣市其他店家」。
+
+### 用 Google 補座標
+
+缺座標的店家可以用 Places API（Text Search）依「店名＋縣市＋地址」查詢。需要一把**伺服器用的金鑰**（設定方式見 [docs/google-maps-setup.md](docs/google-maps-setup.md#10-補座標用的第二把金鑰)）。
+
+```bash
+npm run geocode -- --limit 5   # 先試 5 筆
+npm run geocode                # 全部（已查過的會跳過）
+npm run data
+```
+
+- 只採用「高」「中」信心的結果（縣市一致＋店名相似＋路名或門牌相符）
+- 「低」信心、查無結果、Google 顯示歇業的列在 `data/geocode-review.csv`，請人工確認
+- 依 Google 條款，座標最多快取 30 天，`place_id` 可永久保存；正式版應定期重查
 
 ## 設定 Google Maps（你的 Google Cloud 帳號）
 
@@ -79,32 +118,37 @@ src/
     location.ts          定位：App 內用 Capacitor 原生定位，網頁用瀏覽器定位
     links.ts             撥號、Google 地圖導航連結
     searchParams.ts      搜尋條件存在網址（可分享、可返回）
-    selfCheck.ts         「能不能修」判斷規則
+    hours.ts             解析營業時間文字、判斷營業中／即將打烊／已打烊、夜間時段
+    selfCheck.ts         玻璃「能不能修」判斷規則
+    tireCheck.ts         輪胎「能不能補」判斷規則
   components/            地圖、地址搜尋、店家卡片、篩選列…
-  pages/                 首頁、搜尋結果、店家資訊、自我檢查
+  pages/                 首頁、搜尋結果、店家資訊、自我檢查、高速公路爆胎
+scripts/
+  build-data.mjs         合併兩份 CSV 與座標快取 → src/data/shops.json
+  geocode.mjs            用 Places API 補座標
 ```
 
-### 加入補胎店家（之後）
+### 新增其他服務（例如電瓶、拖吊）
 
-1. 準備 `data/shops-tire.csv`（同欄位），執行 `node scripts/csv-to-json.mjs data/shops-tire.csv src/data/shops-tire.json tire`
-2. 在 `src/lib/shopRepository.ts` 一起匯入
-3. 在 `src/types.ts` 把 `SERVICES.tire.available` 改成 `true`
+1. 準備 `data/shops-xxx.csv`，在 `scripts/build-data.mjs` 的 `SOURCES` 加一筆
+2. 在 `src/types.ts` 的 `ServiceType` 與 `SERVICES` 加入新服務（標題、篩選、行情）
 
-首頁的服務分頁、搜尋、排序都已經支援多服務類別，不用改畫面。
+搜尋、排序、營業狀態、救援分頁都已支援多服務類別。
 
 ## 路線圖
 
 | 階段 | 內容 |
 |---|---|
-| **0 原型（目前）** | 網頁版、靜態資料、Google 地圖、自我檢查 |
+| **0 原型（目前）** | 網頁版、靜態資料、Google 地圖、自我檢查；玻璃＋補胎雙模組 |
 | 1 App 化 | `npx cap add ios` / `npx cap add android`；原生定位、相機拍裂痕（附 50 元硬幣比例）、App 圖示與啟動畫面 |
 | 2 後端 | Supabase（Postgres + PostGIS 半徑查詢）、店家認領與更新、車主實付價格與評價回報 |
 | 3 上架 | 隱私權政策頁、Apple Developer（US$99/年）、Google Play（US$25 一次）；Google Play 新個人帳號需 12 位測試者封閉測試 14 天 |
-| 4 擴充 | 補胎・爆胎救援店家、交流道提示、LINE 傳照片詢價 |
+| 4 擴充 | 更多原廠救援品牌、交流道提示、LINE 傳照片詢價、電瓶／拖吊 |
 
 ## 已知限制與注意事項
 
-- **資料**：107 間店家中 32 間缺座標；多數店家未公開價格（App 顯示行情參考）。資料查核日 2026-12-02，上線前需電話確認。
+- **資料**：玻璃 107 間（32 間缺座標）、補胎店面 220 間（121 間缺座標）＋救援／專線 20 筆；缺座標的可用 `npm run geocode` 補。多數店家未公開價格（App 顯示行情參考）。資料查核日：玻璃 2026-12-02、補胎 2026-12-03，上線前需電話確認。
+- **營業時間**：解析店家登記的文字，少數寫法不完整的標為「約略」；國定假日、臨時公休無法得知，夜間請先致電。
 - **Google 評分**：目前顯示的是查核當下抄錄的數字。依 Google Maps Platform 條款，Places 的評分等內容**不能長期存在自己的資料庫**（place_id 可永久保存、座標最多 30 天）。正式版應改為即時向 Places API 查詢評分，或只提供「在 Google 地圖看評論」連結。
 - **App Store 審核 4.2**：純網頁包殼容易被退件，App 版需加入原生定位、相機等功能（已預留 Capacitor）。
 - 「能不能修」只是初步判斷，最終以店家現場檢查為準。

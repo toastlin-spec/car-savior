@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AdvancedMarker, Circle, ColorScheme, Map, useMap } from '@vis.gl/react-google-maps';
-import type { LatLng, ShopResult } from '../types';
+import type { LatLng } from '../types';
+import type { ShopResult } from '../lib/geo';
 import { GOOGLE_MAPS_MAP_ID } from '../lib/config';
 
 interface Props {
@@ -61,7 +62,7 @@ export function ResultsMap({ origin, radiusKm, results, activeId, onSelect }: Pr
             zIndex={r.shop.id === activeId ? 999 : results.length - i}
             onClick={() => onSelect(r.shop.id)}
           >
-            <div className={`map-pin${r.shop.id === activeId ? ' map-pin--active' : ''}`}>
+            <div className={`map-pin${r.shop.id === activeId ? ' map-pin--active' : ''}${r.status.state === 'closed' ? ' map-pin--closed' : ''}`}>
               <span>{i + 1}</span>
             </div>
           </AdvancedMarker>

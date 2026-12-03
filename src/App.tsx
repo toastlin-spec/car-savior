@@ -1,6 +1,7 @@
 import { APIProvider } from '@vis.gl/react-google-maps';
 import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { GOOGLE_MAPS_API_KEY, hasMapsKey } from './lib/config';
+import { HighwayPage } from './pages/HighwayPage';
 import { HomePage } from './pages/HomePage';
 import { ResultsPage } from './pages/ResultsPage';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -16,6 +17,7 @@ function AppRoutes() {
         <Route path="/results" element={<ResultsPage />} />
         <Route path="/shop/:id" element={<ShopPage />} />
         <Route path="/check" element={<SelfCheckPage />} />
+        <Route path="/tire/highway" element={<HighwayPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </HashRouter>

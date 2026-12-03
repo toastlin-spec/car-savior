@@ -97,6 +97,22 @@ npm run dev
 
 `.env` 已在 `.gitignore`，不會被推上 GitHub。
 
+## 10. 補座標用的第二把金鑰
+
+有些店家沒有經緯度，不會出現在「附近」搜尋。可以用 Places API 依店名與地址查出座標（`npm run geocode`）。
+
+這個查詢是**在伺服器／雲端執行**，不是在瀏覽器，所以**不能用第 5 步那把有網址限制的金鑰**，要另外建一把：
+
+1. 「API 和服務 → 憑證」→「建立憑證 → API 金鑰」，名稱例如 `car-savior-geocode`
+2. **應用程式限制**：無
+3. **API 限制**：只勾 **Places API (New)**
+4. 用法二選一（**不要貼在聊天或程式碼裡**）：
+   - **Claude 雲端環境**：環境選單 → 編輯 → Network secrets → 新增，Host 填 `places.googleapis.com`，Header 填 `X-Goog-Api-Key`，值貼金鑰
+   - **自己電腦**：`GOOGLE_PLACES_API_KEY=你的金鑰 npm run geocode`
+5. 查完座標後可以把這把金鑰**停用或刪除**，要再查時再建
+
+費用：每筆查詢約 US$0.032（Text Search Pro），補 200 筆約 US$6，在每月免費額度內。
+
 ## 常見錯誤對照
 
 在瀏覽器按 F12 → Console 可以看到 Google 的錯誤訊息：
@@ -109,3 +125,4 @@ npm run dev
 | `ApiTargetBlockedMapError` | 金鑰的 API 限制沒勾到 | 第 5 步勾選兩個 API |
 | 地圖正常、但地址搜尋沒反應 | 沒啟用 **Places API (New)** 或沒加進 API 限制 | 第 3、5 步 |
 | 標記不顯示、Console 提到 Map ID | Map ID 沒填或類型不是 JavaScript | 第 6、8 步 |
+| `npm run geocode` 出現 403 `PERMISSION_DENIED` | 沒帶金鑰、金鑰有網址限制，或沒勾 Places API (New) | 第 10 步 |

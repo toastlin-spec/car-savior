@@ -256,3 +256,73 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
   .results-panel { width: 440px; flex: none; overflow-y: auto; }
   .results-map { position: relative; top: 0; flex: 1; height: auto; }
 }
+
+/* ===== 補胎模式 ===== */
+.hero--tire { background: linear-gradient(180deg, #0b2545 0%, #1a2f52 100%); }
+.btn--danger { background: #c62828; color: #fff; }
+.btn--danger:hover { background: #a91f1f; }
+.btn--big { width: 100%; min-height: 72px; flex-direction: column; gap: 2px; font-size: 1.15rem; white-space: normal; text-align: center; }
+.btn--big span { font-size: 0.85rem; font-weight: 500; opacity: 0.9; }
+.where-now { display: grid; gap: 12px; }
+.where-now__q { margin: 4px 0 0; font-weight: 700; color: #dbe5f3; }
+
+/* 營業狀態 */
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 700; }
+.status__dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.status--open { color: var(--ok); }
+.status--closing { color: var(--warn); }
+.status--closed { color: var(--muted); }
+.status--unknown { color: var(--muted); font-weight: 500; }
+.status .muted { font-weight: 400; font-size: 0.8rem; }
+.shop-card--closed { opacity: 0.78; }
+.map-pin--closed { background: #8a97a8; }
+
+.tag--night { background: #e6ecff; color: #2d3e8c; }
+@media (prefers-color-scheme: dark) { .tag--night { background: #22305e; color: #c7d2ff; } }
+.tag--kind-rescue { background: var(--warn-bg); color: var(--warn); font-weight: 700; }
+.tag--kind-oem { background: var(--chip); color: var(--text); font-weight: 700; }
+.tag--kind-hotline { background: var(--danger-bg); color: var(--danger); font-weight: 700; }
+
+.warn-box { border-radius: 10px; background: var(--warn-bg); color: var(--warn); padding: 8px 12px; font-size: 0.9rem; }
+.warn-box p { margin: 0; }
+.warn-box p + p { margin-top: 4px; }
+.info-box { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--chip); font-size: 0.92rem; }
+
+.night-banner {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px;
+  background: #13244a; color: #e6ecff; font-size: 0.92rem; border: 1px solid #2a3f73;
+}
+.night-banner strong { color: #ffd59e; }
+.night-inline { margin: 0; padding: 8px 12px; border-radius: 10px; background: #13244a; color: #e6ecff; font-size: 0.9rem; }
+
+/* 分頁 */
+.tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--chip); }
+.tab { min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font-weight: 700; cursor: pointer; padding: 0 4px; white-space: nowrap; font-size: 0.95rem; }
+.tab--on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+.tab__count { display: inline-block; min-width: 1.6em; padding: 0 5px; border-radius: 999px; background: var(--line); font-size: 0.78rem; color: var(--text); }
+.tab--on .tab__count { background: var(--orange); color: #fff; }
+
+.rescue-tab { display: grid; gap: 12px; }
+.rescue-card { display: grid; gap: 10px; }
+.rescue-card__note { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.actions--single { grid-template-columns: 1fr; }
+.closed-group { display: grid; gap: 12px; }
+.section-title { font-size: 1.05rem; margin: 4px 0 0; }
+.section-sub { margin: 4px 0 10px; }
+.card-title { font-size: 1.02rem; margin-bottom: 8px; }
+
+/* 高速公路頁 */
+.danger-card { border: 2px solid #c62828; display: grid; gap: 12px; }
+.danger-card h1 { color: #c62828; font-size: 1.35rem; }
+@media (prefers-color-scheme: dark) { .danger-card h1 { color: #ff8a80; } }
+.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 8px; }
+.danger-card p { margin: 0; }
+
+/* 行情表 */
+.price-table { width: 100%; border-collapse: collapse; }
+.price-table th, .price-table td { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.price-table th { font-weight: 600; }
+.price-table th .muted { display: block; font-weight: 400; }
+.price-table td { text-align: right; white-space: nowrap; color: var(--orange); font-weight: 700; padding-left: 12px; }
+.btn--cta { white-space: normal; text-align: center; line-height: 1.3; }
+.content > *, .results-panel > * { min-width: 0; }
