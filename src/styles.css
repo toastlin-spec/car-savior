@@ -273,6 +273,7 @@ h1, h2, h3 { line-height: 1.3; margin: 0; }
 .status--closing { color: var(--warn); }
 .status--closed { color: var(--muted); }
 .status--unknown { color: var(--muted); font-weight: 500; }
+.status--paused { color: var(--warn); }
 .status .muted { font-weight: 400; font-size: 0.8rem; }
 .shop-card--closed { opacity: 0.78; }
 .map-pin--closed { background: #8a97a8; }

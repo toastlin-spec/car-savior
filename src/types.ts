@@ -79,7 +79,8 @@ export interface Shop {
   lng: number | null;
   placeId: string | null;
   /** 座標來源：原始資料／Google Places 比對 */
-  coordSource: 'data' | 'google' | null;
+  /** data＝原始資料、google＝Google 店家比對、address＝依地址推算 */
+  coordSource: 'data' | 'google' | 'address' | null;
   businessStatus: string | null;
   rating: number | null;
   reviewCount: number | null;

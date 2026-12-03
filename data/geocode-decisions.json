@@ -1,0 +1,20 @@
+{
+ "_說明": "人工檢查 Google 比對結果。accept＝採用 Google 的座標與營業狀態；reject＝不是同一家，改用原地址推算座標。placeId 不同時判斷失效、需要重看。",
+ "glass|速補專業汽車玻璃修補 桃園龍潭店|桃園市": { "decision": "accept", "placeId": "ChIJUdCNNQA9aDQRtjgzcHWp04Q", "note": "地址相同（Google 用簡體「园」）" },
+ "tire|和平輪胎行|台中市": { "decision": "accept", "placeId": "ChIJ7aZcatvhaDQRQf0dPOlBVJg", "note": "地址相同（Google 寫成「台灣省和平區」）" },
+ "tire|昌奕有限公司|台南市": { "decision": "accept", "placeId": "ChIJU9MdMlt2bjQR_JqDQuXGiAU", "note": "地址相同；Google 顯示永久歇業" },
+ "tire|馳加 安勇新生店|桃園市": { "decision": "accept", "placeId": "ChIJ9Sj9RwAjaDQRWXPNxs-Hums", "note": "分店名相同（米其林馳加安勇新生店）" },
+ "glass|立可補 桃園市中壢區店|桃園市": { "decision": "reject", "note": "Google 配到「立耀汽車玻璃」，不同店家" },
+ "glass|立可補 高雄市中山二路店|高雄市": { "decision": "reject", "note": "Google 配到建國店，不同分店" },
+ "glass|立可補 彰化縣員林市店|彰化縣": { "decision": "reject", "note": "Google 配到和美鎮，不同分店" },
+ "glass|橘不見汽車玻璃修護 花蓮店|花蓮縣": { "decision": "reject", "note": "Google 配到台南，不同分店" },
+ "tire|輪胎大師 新店店|新北市": { "decision": "reject", "note": "Google 配到中興路的舊店（永久歇業），與資料地址溪園路不同" },
+ "tire|輪胎大師 泰山店|新北市": { "decision": "reject", "note": "Google 配到新泰旗艦館，地址不同" },
+ "tire|輪胎大師 樹林店|新北市": { "decision": "reject", "note": "Google 配到新泰旗艦館，地址不同" },
+ "tire|正昌輪胎行|彰化縣": { "decision": "reject", "note": "Google 配到新竹湖口的同名店" },
+ "tire|永義輪胎|高雄市": { "decision": "reject", "note": "Google 配到馳加永益華寧店，不同店家" },
+ "tire|米其林馳加 百世霸店|台北市": { "decision": "reject", "note": "Google 在士林承德路，資料在北投文林北路；可能已搬遷，待電話確認" },
+ "tire|車麗屋 台北內湖行忠店|台北市": { "decision": "reject", "note": "Google 配到內湖路的內湖店，與行忠路不同" },
+ "tire|車之輪汽車百貨-台南永華門市|台南市": { "decision": "reject", "note": "Google 為「新永華門市」中華西路，資料在永華路；可能已搬遷，待電話確認" },
+ "tire|嘉輪輪胎|嘉義市": { "decision": "reject", "note": "Google 配到馳加嘉輪店四維路，資料在北港路；可能已搬遷，待電話確認" }
+}

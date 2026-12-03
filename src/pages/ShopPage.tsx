@@ -134,7 +134,7 @@ export function ShopPage() {
 
         <p className="footnote muted">
           資料查核日 {shop.dataDate}{shop.source ? `・來源：${shop.source}` : ''}
-          {shop.coordSource === 'google' ? '・位置由 Google 地圖比對' : ''}。最終以店家現場檢查為準。
+          {shop.coordSource === 'google' ? '・位置由 Google 地圖比對' : shop.coordSource === 'address' ? '・位置依地址推算' : ''}。最終以店家現場檢查為準。
         </p>
       </main>
     </div>

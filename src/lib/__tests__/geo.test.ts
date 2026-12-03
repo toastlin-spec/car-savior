@@ -134,6 +134,19 @@ describe('searchShops（補胎）', () => {
     expect(ids({ onsite: true })).toEqual(['out']);
   });
 
+  it('Google 標示暫時歇業：不算營業中，排在營業中後面，夜間不放寬距離', () => {
+    const list = [
+      tire({ id: 'paused', hours: '24小時', open24h: 'verified', businessStatus: 'CLOSED_TEMPORARILY', ...km(1) }),
+      tire({ id: 'open', hours: '24小時', open24h: 'verified', ...km(5) }),
+      tire({ id: 'paused-far', hours: '24小時', open24h: 'verified', businessStatus: 'CLOSED_TEMPORARILY', ...km(25) }),
+    ];
+    const res = searchShops(list, here, { service: 'tire', radiusKm: 10, filters: DEFAULT_FILTERS, now: NIGHT });
+    expect(res.results.map((x) => x.shop.id)).toEqual(['open', 'paused']);
+    expect(res.results[1].status.state).toBe('paused');
+    const openOnly = searchShops(list, here, { service: 'tire', radiusKm: 10, filters: { ...DEFAULT_FILTERS, openNow: true }, now: NIGHT });
+    expect(openOnly.results.map((x) => x.shop.id)).toEqual(['open']);
+  });
+
   it('Google 標示永久歇業的店不列出', () => {
     const list = [tire({ id: 'gone', businessStatus: 'CLOSED_PERMANENTLY', ...km(1) })];
     expect(searchShops(list, here, { service: 'tire', radiusKm: 10, filters: DEFAULT_FILTERS, now: DAY }).results).toHaveLength(0);

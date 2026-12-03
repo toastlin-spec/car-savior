@@ -2,6 +2,7 @@
 // 用法：npm run data
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readCsv, shopKey } from './csv.mjs';
+import { loadDecisions, isAccepted } from './geocode-rules.mjs';
 
 const OUT = 'src/data/shops.json';
 const GEOCODE_CACHE = 'data/geocode-cache.json';
@@ -19,13 +20,19 @@ const text = (v) => (isUnknown(v) ? null : v);
 const phoneOf = (v) => (/^[\d-]+$/.test(v ?? '') ? v : null);
 
 const geocode = existsSync(GEOCODE_CACHE) ? JSON.parse(readFileSync(GEOCODE_CACHE, 'utf8')) : {};
-const APPLY = new Set(['high', 'medium']);
+const decisions = loadDecisions();
 
 function withGeocode(shop, key) {
   if (shop.lat != null) return { ...shop, coordSource: 'data', businessStatus: null };
   const g = geocode[key];
-  if (!g || !APPLY.has(g.confidence)) return { ...shop, coordSource: null, businessStatus: g?.businessStatus ?? null };
-  return { ...shop, lat: g.lat, lng: g.lng, placeId: shop.placeId ?? g.placeId, coordSource: 'google', businessStatus: g.businessStatus ?? null };
+  // 只有採用的 Google 比對才帶入 place_id 與營業狀態；不是同一家的不能把「歇業」套到這家店
+  if (g && isAccepted(key, g, decisions)) {
+    return { ...shop, lat: g.lat, lng: g.lng, placeId: shop.placeId ?? g.placeId, coordSource: 'google', businessStatus: g.businessStatus ?? null };
+  }
+  if (g?.addressGeo?.lat != null) {
+    return { ...shop, lat: g.addressGeo.lat, lng: g.addressGeo.lng, coordSource: 'address', businessStatus: null };
+  }
+  return { ...shop, coordSource: null, businessStatus: null };
 }
 
 /** 依備註與 Google 營業狀態產生「要顯眼提醒」的警示（中性措辭，不轉述指控內容） */
@@ -146,6 +153,7 @@ for (const src of SOURCES) {
   const places = list.filter((s) => s.kind === 'shop');
   const located = places.filter((s) => s.lat != null);
   const google = located.filter((s) => s.coordSource === 'google').length;
-  console.log(`${src.service}: ${list.length} 筆（店面 ${places.length}，有座標 ${located.length}，其中 Google 補上 ${google}；救援／專線 ${list.length - places.length}）`);
+  const byAddress = located.filter((s) => s.coordSource === 'address').length;
+  console.log(`${src.service}: ${list.length} 筆（店面 ${places.length}，有座標 ${located.length}，其中 Google 比對 ${google}、地址推算 ${byAddress}；救援／專線 ${list.length - places.length}）`);
 }
 console.log(`→ ${OUT}`);

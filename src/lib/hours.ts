@@ -105,7 +105,8 @@ export function parseHours(raw: string | null | undefined): WeeklyHours | null {
 
 /* ---------- 目前狀態 ---------- */
 
-export type OpenState = 'open' | 'closing' | 'closed' | 'unknown';
+/** paused＝Google 顯示暫時歇業，營業時間不可信 */
+export type OpenState = 'open' | 'closing' | 'closed' | 'unknown' | 'paused';
 
 export interface OpenStatus {
   state: OpenState;

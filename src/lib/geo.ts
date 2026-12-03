@@ -30,9 +30,11 @@ export interface ShopResult {
 
 const hoursCache = new Map<string, ReturnType<typeof parseHours>>();
 export function statusOf(shop: Shop, now: Date): OpenStatus {
+  if (shop.businessStatus === 'CLOSED_TEMPORARILY') return { state: 'paused', label: '暫時歇業？先致電確認', approximate: false };
   if (shop.open24h !== 'no' && !shop.hours) return openStatus(parseHours('24小時'), now);
-  if (!hoursCache.has(shop.id)) hoursCache.set(shop.id, parseHours(shop.hours));
-  return openStatus(hoursCache.get(shop.id) ?? null, now);
+  const key = shop.hours ?? '';
+  if (!hoursCache.has(key)) hoursCache.set(key, parseHours(shop.hours));
+  return openStatus(hoursCache.get(key) ?? null, now);
 }
 
 export function matchesFilters(shop: Shop, f: Filters, status?: OpenStatus): boolean {
@@ -57,7 +59,7 @@ export function weightedRating(shop: Shop): number {
 }
 
 /** 營業中 → 時間未知 → 已打烊 */
-const STATUS_GROUP = { open: 0, closing: 0, unknown: 1, closed: 2 } as const;
+const STATUS_GROUP = { open: 0, closing: 0, unknown: 1, paused: 1, closed: 2 } as const;
 
 /**
  * 排序：先看營業狀態（營業中優先），再看距離。
