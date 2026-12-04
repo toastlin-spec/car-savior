@@ -2,6 +2,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { ServiceType } from '../types';
 import { SERVICES } from '../types';
 import { AppHeader } from '../components/AppHeader';
+import { PhotoShare } from '../components/PhotoShare';
 import { RatingBadge } from '../components/RatingBadge';
 import { ShopActions } from '../components/ShopActions';
 import { ShopTags, Warnings } from '../components/ShopTags';
@@ -127,6 +128,8 @@ export function ShopPage() {
           </table>
           <p className="muted small">全台行情，實際以店家報價為準。</p>
         </section>
+
+        {service !== 'rescue' ? <PhotoShare service={service} shopName={shop.name} /> : null}
 
         <section className="card tips">
           <h2>打電話時可以問</h2>

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
 import type { HighwayTow, LatLng, TowRegion } from '../types';
 import { telHref } from '../lib/links';
-import { getCurrentPosition } from '../lib/location';
 import { getHighwayTow, REGIONS, regionOf, towForRegion } from '../lib/rescue';
 import { PhoneIcon } from './Icons';
+import { LocateButton } from './LocateButton';
 
 function TowCard({ t }: { t: HighwayTow }) {
   const sections = t.sections.length ? `區段 ${t.sections.join('、')}` : '區段未標示';
@@ -39,25 +39,15 @@ function TowCard({ t }: { t: HighwayTow }) {
 export function HighwayTowList({ origin }: { origin?: LatLng | null }) {
   const [pos, setPos] = useState<LatLng | null>(origin ?? null);
   const [region, setRegion] = useState<TowRegion | null>(() => (origin ? regionOf(origin) : null));
-  const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const list = useMemo(() => (region ? towForRegion(getHighwayTow(), region, pos) : []), [region, pos]);
 
-  async function locate() {
-    setLocating(true);
-    setError(null);
-    try {
-      const p = await getCurrentPosition();
-      setPos(p);
-      const r = regionOf(p);
-      if (r) setRegion(r);
-      else setError('你所在的縣市沒有國道，請直接選路段。');
-    } catch (e) {
-      setError(e instanceof Error ? e.message : '定位失敗，請直接選路段。');
-    } finally {
-      setLocating(false);
-    }
-  }
+  const located = (p: LatLng) => {
+    setPos(p);
+    const r = regionOf(p);
+    if (r) setRegion(r);
+    else setError('你所在的縣市沒有國道，請直接選路段。');
+  };
 
   return (
     <div className="tow">
@@ -70,7 +60,7 @@ export function HighwayTowList({ origin }: { origin?: LatLng | null }) {
             {r.label}
           </button>
         ))}
-        <button className="chip" onClick={locate} disabled={locating}>{locating ? '定位中…' : '📍 用我的位置'}</button>
+        <LocateButton className="chip" variant="small" onLocated={located} onError={setError}>📍 用我的位置</LocateButton>
       </div>
       {error ? <p className="error" role="alert">{error}</p> : null}
       {!region ? <p className="muted small">選你所在的路段，就會列出那一段的特約拖吊業者。</p> : null}

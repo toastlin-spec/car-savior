@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { EmergencyCard } from '../components/EmergencyCard';
+import { PhotoShare } from '../components/PhotoShare';
 import { evaluate } from '../lib/selfCheck';
 import type { Answers } from '../lib/selfCheck';
 import { evaluateTire } from '../lib/tireCheck';
@@ -109,6 +110,7 @@ export function SelfCheckPage() {
         ) : (
           <p className="muted center">回答完 {check.questions.length} 題就會顯示結果</p>
         )}
+        {result ? <PhotoShare service={service} /> : null}
         <EmergencyCard service={service} />
       </main>
     </div>
