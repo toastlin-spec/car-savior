@@ -1,5 +1,5 @@
 /** 服務類別 */
-export type ServiceType = 'glass' | 'tire';
+export type ServiceType = 'glass' | 'tire' | 'rescue';
 
 /** 資料種類：店面（可導航過去）／到場救援／原廠救援／官方專線。三類分開顯示，不混在同一個列表。 */
 export type ShopKind = 'shop' | 'rescue' | 'oem' | 'hotline';
@@ -18,6 +18,8 @@ export interface PriceTier {
 export interface ServiceInfo {
   label: string;
   shortLabel: string;
+  /** 首頁分頁上的名稱（三個要並排在手機寬度內） */
+  tabLabel: string;
   available: boolean;
   heroTitle: string;
   heroSub: string;
@@ -33,6 +35,7 @@ export const SERVICES: Record<ServiceType, ServiceInfo> = {
   glass: {
     label: '前檔玻璃修補',
     shortLabel: '玻璃修補',
+    tabLabel: '玻璃修補',
     available: true,
     heroTitle: '前檔被石頭打到？\n馬上找附近能修的店',
     heroSub: '50 元硬幣大小內的破損通常能修補，約 NT$1,000 起，30 分鐘到 1 小時完成。',
@@ -48,6 +51,7 @@ export const SERVICES: Record<ServiceType, ServiceInfo> = {
   tire: {
     label: '補胎・爆胎救援',
     shortLabel: '補胎',
+    tabLabel: '補胎・爆胎',
     available: true,
     heroTitle: '輪胎被扎、爆胎了？\n先顧安全，再找附近補胎',
     heroSub: '胎面中央的小洞多半能補，正規內補約 NT$300–600；胎壁、胎肩破損要換胎。',
@@ -60,7 +64,64 @@ export const SERVICES: Record<ServiceType, ServiceInfo> = {
       { label: '蘑菇釘／香菇釘', price: 'NT$400–800 以上', note: '最穩固' },
     ],
   },
+  rescue: {
+    label: '道路救援・拖吊',
+    shortLabel: '道路救援',
+    tabLabel: '道路救援',
+    available: true,
+    heroTitle: '車子拋錨、要拖吊？\n先打給你的保險公司',
+    heroSub: '多數車險附贈免費道路救援，拖吊約 20–100 公里（依保單）。先打救援專線申告，再讓拖吊車拖。',
+    defaultPrice: '',
+    onsiteLabel: '',
+    filters: [],
+    priceTiers: [],
+  },
 };
+
+/** 產險公司的道路救援專線（由 data/rescue-insurers.csv 產生） */
+export interface Insurer {
+  id: string;
+  name: string;
+  /** 第一支為主要救援專線；label 為合作救援廠商或「備用」 */
+  hotlines: { number: string; label: string | null; primary: boolean }[];
+  customerService: string | null;
+  /** 例如「接通後按 1」 */
+  ext: string | null;
+  hours: string | null;
+  is24h: boolean;
+  freeTowing: string | null;
+  towKm: { min: number | null; max: number | null; unlimited: boolean } | null;
+  vendors: string | null;
+  tips: string[];
+  source: string | null;
+  dataDate: string;
+}
+
+/** 國道路段（依特約拖吊區段整理） */
+export type TowRegion = 'north' | 'central' | 'south' | 'n5';
+
+/** 高速公路局國道特約拖吊業者（由 data/rescue-highway-tow.csv 產生，同電話同地址已合併） */
+export interface HighwayTow {
+  id: string;
+  name: string;
+  /** 同一支電話在官方名單上的其他名稱 */
+  aka: string[];
+  county: string | null;
+  address: string;
+  tollFree: string | null;
+  phone: string | null;
+  /** 官方名單不同表格上的另一支電話 */
+  altPhones: string[];
+  sections: number[];
+  /** 資料來源較舊的區段（區段 7 為 110 年版） */
+  outdatedSections: number[];
+  inAllTable: boolean;
+  small: boolean;
+  large: boolean;
+  regions: TowRegion[];
+  needsCheck: boolean;
+  dataDate: string;
+}
 
 export interface Shop {
   id: string;

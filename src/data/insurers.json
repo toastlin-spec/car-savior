@@ -1,0 +1,373 @@
+[
+ {
+  "id": "INS-01",
+  "name": "富邦產險",
+  "hotlines": [
+   {
+    "number": "0800-071-111",
+    "label": "行遍天下",
+    "primary": true
+   },
+   {
+    "number": "0800-013-013",
+    "label": "全鋒",
+    "primary": false
+   }
+  ],
+  "customerService": "0800-009-888",
+  "ext": null,
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "丙式以上車體險：不限次數、20公里；同一保單任意險保費達5,000元以上：1次拖吊20公里＋1次急修",
+  "towKm": {
+   "min": 20,
+   "max": 20,
+   "unlimited": false
+  },
+  "vendors": "行遍天下（0800-071-111）、全鋒（0800-013-013）",
+  "tips": [
+   "客服按1為道路救援。",
+   "機車救援另有0800-000-911（馬路小天使）。"
+  ],
+  "source": "Money101 14家產險一覽表（2026-05-01）；富邦產險官網0800-009-888",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-02",
+  "name": "國泰產險",
+  "hotlines": [
+   {
+    "number": "0800-020-345",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-212-880",
+  "ext": null,
+  "hours": "24小時（客服專人08:30-21:00，21:00-08:30為委外事故服務）",
+  "is24h": true,
+  "freeTowing": "甲乙丙式車體險：100公里不限次數（24小時內限1次）；車齡10年以下任意險保費達4,000元以上亦有贈送",
+  "towKm": {
+   "min": 100,
+   "max": 100,
+   "unlimited": false
+  },
+  "vendors": "全鋒",
+  "tips": [
+   "須先撥0800-020-345或用智能助理阿發申告，未經申告不享免費服務。",
+   "國道先叫拖吊者，30天內憑三聯單向全鋒申請退費。"
+  ],
+  "source": "國泰產險官網道路救援頁；Money101",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-03",
+  "name": "新光產險",
+  "hotlines": [
+   {
+    "number": "0800-212-551",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-789-999",
+  "ext": null,
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "車體險：30公里、保期內3次（自小客15年內／自小貨10年內）；任意險滿3,000元以上：20公里、保期內3次",
+  "towKm": {
+   "min": 20,
+   "max": 30,
+   "unlimited": false
+  },
+  "vendors": "全鋒（機車救援亦同）",
+  "tips": [],
+  "source": "新光產險官網 sk858.com.tw 道路救援服務；Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-04",
+  "name": "新安東京海上產險",
+  "hotlines": [
+   {
+    "number": "0800-050-119",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-050-119",
+  "ext": "接通後按 1",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "任意險保費達3,000元以上，或第三人責任險附加駕傷及乘客險保費達1,300元以上，或投保道路救援費用補償保險：20公里，同一車同一天限1次",
+  "towKm": {
+   "min": 20,
+   "max": 20,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-05",
+  "name": "明台產險",
+  "hotlines": [
+   {
+    "number": "0800-078-888",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-099-080",
+  "ext": "接通後按 1",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "要保日109.07.01後：任意險保費達7,000元以上、車齡10年內、自小客／自小客貨／3.5噸以下自小貨：20公里平面拖吊＋免費急修",
+  "towKm": {
+   "min": 20,
+   "max": 20,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [
+   "須即時透過0800-078-888申告。",
+   "國道緊急先由其他拖吊業者拖離者，30天內可憑三聯單申請退費。"
+  ],
+  "source": "明台產險官網24小時道路救援服務；Money101",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-06",
+  "name": "華南產險",
+  "hotlines": [
+   {
+    "number": "0800-008-580",
+    "label": null,
+    "primary": true
+   },
+   {
+    "number": "0800-212-743",
+    "label": null,
+    "primary": false
+   }
+  ],
+  "customerService": "0800-010-850",
+  "ext": null,
+  "hours": "24小時（以官網／保單為準）",
+  "is24h": true,
+  "freeTowing": "自費購買拖吊保險，或任意險保費滿額贈送（二輪拖吊），以保單為準",
+  "towKm": null,
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-07",
+  "name": "兆豐產險",
+  "hotlines": [
+   {
+    "number": "0800-005-500",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-053-588",
+  "ext": "接通後按 1",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "任意險總保費達3,500元以上：1次拖吊20公里＋1次急修；達10,000元以上：不限次數30公里拖吊＋急修；限10年內車齡",
+  "towKm": {
+   "min": 20,
+   "max": 30,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash；台銀車輛任意險回饋事項",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-08",
+  "name": "和泰產險",
+  "hotlines": [
+   {
+    "number": "0800-021-000",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-880-550",
+  "ext": null,
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "甲乙式車體險拖吊100公里、丙式80公里；任意險保費達1,500元以上享50公里（依保單／方案而異）",
+  "towKm": {
+   "min": 50,
+   "max": 100,
+   "unlimited": false
+  },
+  "vendors": "全鋒（和安道路救援）",
+  "tips": [
+   "TOYOTA 手冊註明：自112.07.01起生效之汽車保險單，和泰產險不提供本服務，須以保單為準。",
+   "理賠專線另為0800-077-568。"
+  ],
+  "source": "Roo.Cash；TOYOTA服務手冊暨安全指南（和安道路救援專線0800-021-000）；Money101（客服0800-880-550）",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-09",
+  "name": "泰安產險",
+  "hotlines": [
+   {
+    "number": "0800-012-080",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-012-080",
+  "ext": null,
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "須致電客服專線查詢權益，以保單為準",
+  "towKm": null,
+  "vendors": null,
+  "tips": [
+   "客服與救援為同一號碼。"
+  ],
+  "source": "Money101；金管會／行政院115年春節產險免付費電話表",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-10",
+  "name": "南山產險",
+  "hotlines": [
+   {
+    "number": "0800-005-678",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-020-060",
+  "ext": "接通後按 2（按 1 車禍現場、按 3 理賠服務）",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "3.5噸以下車種提供35公里以內平面免費道路救援服務（含必要性全載、送油、加水、更換備胎、接電啟動），以保單為準",
+  "towKm": {
+   "min": 35,
+   "max": 35,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "南山產險官網 nanshangeneral.com.tw；台銀車輛任意險回饋事項；Money101（救援0800-005-678轉2）",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-11",
+  "name": "臺灣產物保險",
+  "hotlines": [
+   {
+    "number": "0809-068-888",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0809-068-888",
+  "ext": "接通後按 2",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "保費5,000元以上：100公里平拖／50公里全載二選一；4,999元以下依車齡：3年內100公里／4-6年50公里／7年以上20公里平拖",
+  "towKm": {
+   "min": 20,
+   "max": 100,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-12",
+  "name": "第一產物保險",
+  "hotlines": [
+   {
+    "number": "0800-288-068",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-288-068",
+  "ext": "接通後按 1",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "任意險保費滿1,000元：20公里平面道路救援；滿3,500元：50公里全載道路救援",
+  "towKm": {
+   "min": 20,
+   "max": 50,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-13",
+  "name": "中國信託產險",
+  "hotlines": [
+   {
+    "number": "0800-075-777",
+    "label": null,
+    "primary": true
+   }
+  ],
+  "customerService": "0800-075-777",
+  "ext": "接通後按 1",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "任意險保費達5,000元以上：最多100公里道路救援",
+  "towKm": {
+   "min": 100,
+   "max": 100,
+   "unlimited": false
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash",
+  "dataDate": "2026-12-04"
+ },
+ {
+  "id": "INS-14",
+  "name": "旺旺友聯產險",
+  "hotlines": [
+   {
+    "number": "0800-024-024",
+    "label": null,
+    "primary": true
+   },
+   {
+    "number": "0800-257-885",
+    "label": "備用",
+    "primary": false
+   }
+  ],
+  "customerService": "0800-024-024",
+  "ext": "接通後按 1 再按 3",
+  "hours": "24小時",
+  "is24h": true,
+  "freeTowing": "車體險（依方案）：不限車齡贈100公里不限次數道路救援；線上投保任意險5年內新車送不限公里數、5-10年車送20公里，以保單／方案為準",
+  "towKm": {
+   "min": 20,
+   "max": 100,
+   "unlimited": true
+  },
+  "vendors": null,
+  "tips": [],
+  "source": "Money101；Roo.Cash；旺旺友聯官網（免費申訴／客服電話0800-024-024）",
+  "dataDate": "2026-12-04"
+ }
+]

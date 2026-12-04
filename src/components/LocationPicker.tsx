@@ -13,7 +13,8 @@ export function LocationPicker({ service }: { service: ServiceType }) {
   const navigate = useNavigate();
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const counties = useMemo(() => countyCenters(getShops(service)), [service]);
+  // 道路救援沒有店面，縣市清單用全部資料
+  const counties = useMemo(() => countyCenters(getShops(service === 'rescue' ? undefined : service)), [service]);
 
   const go = (origin: Origin) =>
     navigate(resultsPath({ origin, radiusKm: 10, service, filters: DEFAULT_FILTERS }));
@@ -35,7 +36,7 @@ export function LocationPicker({ service }: { service: ServiceType }) {
     <div className="location-picker">
       <button className="btn btn--cta" onClick={locate} disabled={locating}>
         <LocateIcon width={24} height={24} />
-        {locating ? '定位中…' : '用我的位置找店'}
+        {locating ? '定位中…' : service === 'rescue' ? '用我的位置找救援' : '用我的位置找店'}
       </button>
       {error ? <p className="error" role="alert">{error}</p> : null}
 

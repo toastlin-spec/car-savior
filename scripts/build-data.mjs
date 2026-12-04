@@ -1,10 +1,16 @@
-// 把玻璃、補胎兩份 CSV（＋Google 查到的座標快取）合併成 App 用的 src/data/shops.json
+// 把玻璃、補胎兩份 CSV（＋Google 查到的座標快取）合併成 App 用的 src/data/shops.json，
+// 並把道路救援的兩份 CSV 整理成 src/data/insurers.json、src/data/highway-tow.json
 // 用法：npm run data
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readCsv, shopKey } from './csv.mjs';
 import { loadDecisions, isAccepted } from './geocode-rules.mjs';
+import { parseInsurer, parseTowRows } from './rescue-data.mjs';
 
 const OUT = 'src/data/shops.json';
+const RESCUE = {
+  insurers: { file: 'data/rescue-insurers.csv', out: 'src/data/insurers.json', dataDate: '2026-12-04' },
+  tow: { file: 'data/rescue-highway-tow.csv', out: 'src/data/highway-tow.json', dataDate: '2026-12-04' },
+};
 const GEOCODE_CACHE = 'data/geocode-cache.json';
 const SOURCES = [
   { service: 'glass', file: 'data/shops-glass.csv', dataDate: '2026-12-02', idPrefix: 'SHOP' },
@@ -118,7 +124,8 @@ function tireShop(r, i, src) {
   const base = {
     id: `${src.idPrefix}-${String(i + 1).padStart(4, '0')}`,
     name: r['店名'], brand: chain ? (CHAIN_NAME[chain] ?? chain) : '個體戶', category: r['類型'],
-    services: ['tire'], kind,
+    // 到場救援、原廠救援、官方專線同時出現在「補胎」與「道路救援」
+    services: kind === 'shop' ? ['tire'] : ['tire', 'rescue'], kind,
     county: r['縣市'], address: r['地址'],
     phone: phoneOf(r['電話']), phoneNote: null,
     lat: num(r['緯度']), lng: num(r['經度']), placeId: text(r['place_id']),
@@ -157,3 +164,12 @@ for (const src of SOURCES) {
   console.log(`${src.service}: ${list.length} 筆（店面 ${places.length}，有座標 ${located.length}，其中 Google 比對 ${google}、地址推算 ${byAddress}；救援／專線 ${list.length - places.length}）`);
 }
 console.log(`→ ${OUT}`);
+
+/* ---------- 道路救援：產險公司、國道特約拖吊 ---------- */
+const insurers = readCsv(RESCUE.insurers.file).map((r, i) => parseInsurer(r, i, RESCUE.insurers.dataDate));
+writeFileSync(RESCUE.insurers.out, JSON.stringify(insurers, null, 1) + '\n');
+const towRows = readCsv(RESCUE.tow.file);
+const tow = parseTowRows(towRows, RESCUE.tow.dataDate);
+writeFileSync(RESCUE.tow.out, JSON.stringify(tow, null, 1) + '\n');
+console.log(`rescue: 產險公司 ${insurers.length} 家 → ${RESCUE.insurers.out}`);
+console.log(`rescue: 國道拖吊 ${towRows.length} 列合併為 ${tow.length} 家（${tow.filter((t) => t.needsCheck).length} 家電話有兩個版本）→ ${RESCUE.tow.out}`);

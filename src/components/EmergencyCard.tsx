@@ -18,6 +18,14 @@ const CONTENT: Record<ServiceType, { title: string; items: React.ReactNode[] }> 
       <>胎壓已經很低就別硬開（會壓壞胎壁變成只能換胎），改換備胎或叫救援；還能慢慢開就低速開到最近的店。</>,
     ],
   },
+  rescue: {
+    title: '車子拋錨？先做這 3 件事',
+    items: [
+      <>打<strong>雙黃燈</strong>，車子盡量移到路邊，人離開車輛到安全的地方（國道上到護欄外）。</>,
+      <>在車後放<strong>故障標誌</strong>：一般道路 30–100 公尺，高速公路 100 公尺以上。</>,
+      <>先打<strong>保險公司救援專線</strong>申告，再讓拖吊車拖；主動靠過來的拖吊車，先問清楚收費。</>,
+    ],
+  },
 };
 
 export function EmergencyCard({ service = 'glass' }: { service?: ServiceType }) {

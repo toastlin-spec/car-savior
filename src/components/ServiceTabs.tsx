@@ -15,7 +15,7 @@ export function ServiceTabs({ value, onChange }: { value: ServiceType; onChange:
             className={`service-tab${value === key ? ' service-tab--on' : ''}`}
             onClick={() => onChange(key)}
           >
-            {s.label}
+            {s.tabLabel}
             {!s.available ? <span className="soon">即將推出</span> : null}
           </button>
         );

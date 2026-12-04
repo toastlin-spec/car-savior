@@ -5995,7 +5995,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "新北市",
@@ -6033,7 +6034,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "新北市",
@@ -6069,7 +6071,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "桃園市",
@@ -8623,7 +8626,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "台中市",
@@ -8661,7 +8665,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "台中市",
@@ -8697,7 +8702,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "桃園市",
@@ -8734,7 +8740,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "台中市",
@@ -8770,7 +8777,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "台中市",
@@ -8809,7 +8817,8 @@
   "brand": "個體戶",
   "category": "官方救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "hotline",
   "county": "全台",
@@ -9321,7 +9330,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "高雄市",
@@ -9357,7 +9367,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "高雄市",
@@ -9393,7 +9404,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "高雄市",
@@ -10350,7 +10362,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "嘉義縣",
@@ -11612,7 +11625,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "台中市",
@@ -11648,7 +11662,8 @@
   "brand": "個體戶",
   "category": "原廠救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "oem",
   "county": "全台",
@@ -11684,7 +11699,8 @@
   "brand": "個體戶",
   "category": "原廠救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "oem",
   "county": "全台",
@@ -11720,7 +11736,8 @@
   "brand": "個體戶",
   "category": "原廠救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "oem",
   "county": "全台",
@@ -11756,7 +11773,8 @@
   "brand": "個體戶",
   "category": "原廠救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "oem",
   "county": "全台",
@@ -11792,7 +11810,8 @@
   "brand": "個體戶",
   "category": "原廠救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "oem",
   "county": "全台",
@@ -11828,7 +11847,8 @@
   "brand": "個體戶",
   "category": "24h救援",
   "services": [
-   "tire"
+   "tire",
+   "rescue"
   ],
   "kind": "rescue",
   "county": "全台",

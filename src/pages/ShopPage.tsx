@@ -25,6 +25,10 @@ const TIPS: Record<ServiceType, { items: string[]; hint: string }> = {
     ],
     hint: '報價清楚後再施工。對報價有疑慮，可以先做外補應急，白天再到別家做內補。',
   },
+  rescue: {
+    items: ['到場費多少？拖吊怎麼算（起跳價＋每公里）？', '大概多久可以到？', '可以刷卡或轉帳嗎？'],
+    hint: '有車險的話先打保險公司救援專線，免費額度內通常不用另外付錢。',
+  },
 };
 
 export function ShopPage() {

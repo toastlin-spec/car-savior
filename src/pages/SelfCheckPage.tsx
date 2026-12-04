@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import type { ServiceType } from '../types';
 import { AppHeader } from '../components/AppHeader';
 import { EmergencyCard } from '../components/EmergencyCard';
 import { evaluate } from '../lib/selfCheck';
@@ -23,7 +22,8 @@ interface CheckSet {
   disclaimer: string;
 }
 
-const CHECKS: Record<ServiceType, CheckSet> = {
+// 道路救援沒有自我檢查
+const CHECKS: Record<'glass' | 'tire', CheckSet> = {
   glass: {
     title: '能不能修？自我檢查',
     questions: [
@@ -62,7 +62,7 @@ const CHECKS: Record<ServiceType, CheckSet> = {
 
 export function SelfCheckPage() {
   const [params] = useSearchParams();
-  const service: ServiceType = params.get('service') === 'tire' ? 'tire' : 'glass';
+  const service: 'glass' | 'tire' = params.get('service') === 'tire' ? 'tire' : 'glass';
   const check = CHECKS[service];
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const done = check.questions.every((q) => answers[q.key] != null);
