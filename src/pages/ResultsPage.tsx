@@ -144,7 +144,7 @@ export function ResultsPage() {
               ) : null}
               {!hasMapsKey ? (
                 <div className="map-placeholder">
-                  <MapIcon /> 設定 Google Maps API 金鑰後，這裡會顯示地圖。目前可用清單＋「導航」按鈕開啟 Google 地圖。
+                  <MapIcon /> 設定 Google Maps API 金鑰後，這裡會顯示地圖。目前可以點店家的「在地圖上看」開啟 Google 地圖。
                 </div>
               ) : null}
 

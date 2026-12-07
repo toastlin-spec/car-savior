@@ -3,6 +3,8 @@ import type { ServiceType, Shop } from '../types';
 import { SERVICES } from '../types';
 import type { OpenStatus } from '../lib/hours';
 import { formatDistance } from '../lib/geo';
+import { mapsLocationUrl } from '../lib/links';
+import { MapIcon } from './Icons';
 import { RatingBadge } from './RatingBadge';
 import { ShopActions } from './ShopActions';
 import { ShopTags, Warnings } from './ShopTags';
@@ -37,6 +39,7 @@ export const ShopCard = forwardRef<HTMLLIElement, Props>(function ShopCard(
   { shop, service, distanceKm, status, beyondRadius, index, active, onOpen, onFocus },
   ref,
 ) {
+  const mapUrl = mapsLocationUrl(shop);
   return (
     <li
       ref={ref}
@@ -57,6 +60,11 @@ export const ShopCard = forwardRef<HTMLLIElement, Props>(function ShopCard(
         <p className="shop-card__price"><PriceLine shop={shop} service={service} /></p>
         <p className="shop-card__addr muted">{shop.county}{shop.address}</p>
       </button>
+      {mapUrl ? (
+        <a className="shop-card__map link" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`在 Google 地圖上看 ${shop.name} 的位置`}>
+          <MapIcon width={16} height={16} /> 在地圖上看
+        </a>
+      ) : null}
       <Warnings shop={shop} />
       <ShopActions shop={shop} />
     </li>

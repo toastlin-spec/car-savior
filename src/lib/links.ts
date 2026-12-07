@@ -21,8 +21,22 @@ export function directionsUrl(shop: Shop): string | null {
   return `https://www.google.com/maps/dir/?${p}`;
 }
 
-/** 在 Google 地圖查看店家（看評論、照片） */
+const MAPS_SEARCH = 'https://www.google.com/maps/search/?';
+
+/** 在 Google 地圖查看店家（看評論、照片）。有 place_id 時直接開到這家店 */
 export function mapsSearchUrl(shop: Shop): string {
   const p = new URLSearchParams({ api: '1', query: `${shop.name} ${shop.county}` });
-  return `https://www.google.com/maps/search/?${p}`;
+  if (shop.placeId) p.set('query_place_id', shop.placeId);
+  return MAPS_SEARCH + p;
+}
+
+/**
+ * 「在地圖上看」：不需要 API 金鑰，開 Google 地圖 App（或網頁）顯示店家位置。
+ * 優先用 place_id（顯示店名與評論），其次座標（地圖上的釘子），最後地址。
+ */
+export function mapsLocationUrl(shop: Shop): string | null {
+  if (shop.placeId) return mapsSearchUrl(shop);
+  if (shop.lat != null && shop.lng != null) return MAPS_SEARCH + new URLSearchParams({ api: '1', query: `${shop.lat},${shop.lng}` });
+  if (hasUsableAddress(shop)) return MAPS_SEARCH + new URLSearchParams({ api: '1', query: `${shop.county}${shop.address}` });
+  return null;
 }
