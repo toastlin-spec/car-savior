@@ -4,7 +4,7 @@ import type { Filters } from '../types';
 import { SERVICES } from '../types';
 import { AppHeader } from '../components/AppHeader';
 import { FilterBar } from '../components/FilterBar';
-import { MapIcon, PhoneIcon } from '../components/Icons';
+import { PhoneIcon } from '../components/Icons';
 import { InsurerList } from '../components/InsurerList';
 import { RescueCard } from '../components/RescueCard';
 import { ResultsMap } from '../components/ResultsMap';
@@ -141,11 +141,6 @@ export function ResultsPage() {
               ) : null}
               {isTire && result.night ? (
                 <p className="muted small">夜間會一併列出 {NIGHT_24H_RADIUS_KM} 公里內的 24 小時店面。</p>
-              ) : null}
-              {!hasMapsKey ? (
-                <div className="map-placeholder">
-                  <MapIcon /> 設定 Google Maps API 金鑰後，這裡會顯示地圖。目前可以點店家的「在地圖上看」開啟 Google 地圖。
-                </div>
               ) : null}
 
               <p className="count" aria-live="polite">
