@@ -69,6 +69,6 @@ describe('googlePlaceId', () => {
   it('資料裡的 place_id 不是英數字串就是純數字，沒有其他格式', () => {
     const ids = getShops().map((s) => s.placeId).filter((id): id is string => !!id);
     expect(ids.every((id) => /^ChIJ[\w-]+$/.test(id) || /^\d+$/.test(id))).toBe(true);
-    expect(getShops().filter((s) => googlePlaceId(s)).length).toBeGreaterThanOrEqual(130);
+    expect(getShops().filter((s) => googlePlaceId(s)).length).toBeGreaterThanOrEqual(300);
   });
 });

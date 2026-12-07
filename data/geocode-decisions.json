@@ -16,5 +16,8 @@
  "tire|米其林馳加 百世霸店|台北市": { "decision": "reject", "note": "Google 在士林承德路，資料在北投文林北路；可能已搬遷，待電話確認" },
  "tire|車麗屋 台北內湖行忠店|台北市": { "decision": "reject", "note": "Google 配到內湖路的內湖店，與行忠路不同" },
  "tire|車之輪汽車百貨-台南永華門市|台南市": { "decision": "reject", "note": "Google 為「新永華門市」中華西路，資料在永華路；可能已搬遷，待電話確認" },
- "tire|嘉輪輪胎|嘉義市": { "decision": "reject", "note": "Google 配到馳加嘉輪店四維路，資料在北港路；可能已搬遷，待電話確認" }
+ "tire|嘉輪輪胎|嘉義市": { "decision": "reject", "note": "Google 配到馳加嘉輪店四維路，資料在北港路；可能已搬遷，待電話確認" },
+ "tire|車麗屋汽車百貨 環中路店|台中市": { "decision": "accept", "placeId": "ChIJk-VgkXkXaTQRkSrTOMOX87Q", "note": "補店家編號：門牌相同（環中路一段1058號），Google 店名是「仁美店」" },
+ "glass|Zero專業汽車擋風玻璃修補（土城店）|新北市": { "decision": "accept", "placeId": "ChIJHR94jtwDaDQRtOeYnpiSDaA", "note": "補店家編號：同一家，Google 標示為預約制辦公室、離原座標 0 公尺" },
+ "tire|品瀚汽車（品瀚汽車保修廠）|台南市": { "decision": "reject", "placeId": "ChIJxyqNTpd1bjQRfZEG5fx1-k4", "note": "同門牌但 Google 是另一家「大誠汽車維修廠」，可能已換手經營；電話確認時一併確認，先只用座標" }
 }

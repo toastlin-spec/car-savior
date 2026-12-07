@@ -82,7 +82,7 @@
   "phoneNote": null,
   "lat": 25.067637,
   "lng": 121.576548,
-  "placeId": null,
+  "placeId": "ChIJ7RA_OWGsQjQRO7A9wqjG3y4",
   "rating": 5,
   "reviewCount": 81,
   "ratingSource": "Google",
@@ -98,7 +98,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -184,7 +184,7 @@
   "phoneNote": null,
   "lat": 25.0085,
   "lng": 121.523851,
-  "placeId": null,
+  "placeId": "ChIJj-IqjtapQjQRgBw5nrxmsMY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -200,7 +200,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -218,7 +218,7 @@
   "phoneNote": null,
   "lat": 25.047422,
   "lng": 121.445726,
-  "placeId": null,
+  "placeId": "ChIJd5k0oRipQjQR5KA13AdDUtY",
   "rating": 5,
   "reviewCount": 21,
   "ratingSource": "Google",
@@ -234,7 +234,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -252,7 +252,7 @@
   "phoneNote": null,
   "lat": 24.998962,
   "lng": 121.480316,
-  "placeId": null,
+  "placeId": "ChIJY6P7hRwDaDQRhwHmAnzIdCo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -268,7 +268,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -286,7 +286,7 @@
   "phoneNote": null,
   "lat": 24.978899,
   "lng": 121.46635,
-  "placeId": null,
+  "placeId": "ChIJHR94jtwDaDQRtOeYnpiSDaA",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -302,7 +302,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -320,7 +320,7 @@
   "phoneNote": null,
   "lat": 25.081463,
   "lng": 121.465725,
-  "placeId": null,
+  "placeId": "ChIJqcE_gLeoQjQRBvCEAb1GUjU",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -336,7 +336,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -354,7 +354,7 @@
   "phoneNote": null,
   "lat": 25.047942,
   "lng": 121.4597,
-  "placeId": null,
+  "placeId": "ChIJr32kBmOoQjQRrQIwo1fQ-z8",
   "rating": 5,
   "reviewCount": 4,
   "ratingSource": "Google",
@@ -370,7 +370,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -388,7 +388,7 @@
   "phoneNote": null,
   "lat": 24.995662,
   "lng": 121.481418,
-  "placeId": null,
+  "placeId": "ChIJTVxKtTADaDQRZIiOU-SWre4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -404,7 +404,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -422,7 +422,7 @@
   "phoneNote": null,
   "lat": 24.961989,
   "lng": 121.538207,
-  "placeId": null,
+  "placeId": "ChIJN_XsYAABaDQRNtb1Hcyv3CM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -438,7 +438,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -524,7 +524,7 @@
   "phoneNote": null,
   "lat": 25.134134,
   "lng": 121.727741,
-  "placeId": null,
+  "placeId": "ChIJG3fe_AxOXTQRQWWlacB5GZE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -540,7 +540,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -592,7 +592,7 @@
   "phoneNote": null,
   "lat": 24.973667,
   "lng": 121.323065,
-  "placeId": null,
+  "placeId": "ChIJeZP2pcMeaDQRtv46C-J6g2Y",
   "rating": 5,
   "reviewCount": 31,
   "ratingSource": "Google",
@@ -608,7 +608,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -660,7 +660,7 @@
   "phoneNote": null,
   "lat": 25.06926,
   "lng": 121.195209,
-  "placeId": null,
+  "placeId": "ChIJ49KB6Z8gaDQRDpCQsHbbcb0",
   "rating": 5,
   "reviewCount": 3,
   "ratingSource": "Google",
@@ -676,7 +676,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -694,7 +694,7 @@
   "phoneNote": null,
   "lat": 25.062983,
   "lng": 121.20009,
-  "placeId": null,
+  "placeId": "ChIJ1-m9EMQhaDQRizZBuF4hbbk",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -710,7 +710,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -898,7 +898,7 @@
   "phoneNote": null,
   "lat": 24.81629,
   "lng": 120.984459,
-  "placeId": null,
+  "placeId": "ChIJa9RwNNQ1aDQRhYs3QW_iI0w",
   "rating": 5,
   "reviewCount": 6,
   "ratingSource": "Google",
@@ -914,7 +914,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -932,7 +932,7 @@
   "phoneNote": null,
   "lat": 24.815058,
   "lng": 120.982066,
-  "placeId": null,
+  "placeId": "ChIJK4oww7w1aDQRkUFiDzVCgzw",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -948,7 +948,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -966,7 +966,7 @@
   "phoneNote": null,
   "lat": 24.793131,
   "lng": 120.974634,
-  "placeId": null,
+  "placeId": "ChIJgyuDegA1aDQRwQS-DU-A9hs",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -982,7 +982,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1000,7 +1000,7 @@
   "phoneNote": null,
   "lat": 24.811742,
   "lng": 120.987596,
-  "placeId": null,
+  "placeId": "ChIJRRrO1dc1aDQRpXXqKrPG7Fc",
   "rating": 4.4,
   "reviewCount": 18,
   "ratingSource": "Google",
@@ -1016,7 +1016,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1034,7 +1034,7 @@
   "phoneNote": null,
   "lat": 24.809039,
   "lng": 120.979237,
-  "placeId": null,
+  "placeId": "ChIJkcG5j-w1aDQR_PU2FGzrlb4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1050,7 +1050,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1068,7 +1068,7 @@
   "phoneNote": null,
   "lat": 24.808961,
   "lng": 120.982765,
-  "placeId": null,
+  "placeId": "ChIJIUCtk9k1aDQRxoDsTXx5nwI",
   "rating": 4.8,
   "reviewCount": 31,
   "ratingSource": "Google",
@@ -1084,7 +1084,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1170,7 +1170,7 @@
   "phoneNote": null,
   "lat": 24.13945125,
   "lng": 120.64691013,
-  "placeId": null,
+  "placeId": "ChIJjWehw7k9aTQRIDNGnylW11s",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -1186,7 +1186,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1204,7 +1204,7 @@
   "phoneNote": null,
   "lat": 24.17290537,
   "lng": 120.68056315,
-  "placeId": null,
+  "placeId": "ChIJA-3XzTsXaTQRywV6QZsXAQE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1220,7 +1220,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1238,7 +1238,7 @@
   "phoneNote": null,
   "lat": 24.12869614,
   "lng": 120.68287183,
-  "placeId": null,
+  "placeId": "ChIJb4ASMBo9aTQRkiZrOYpjUPA",
   "rating": 4.3,
   "reviewCount": 31,
   "ratingSource": "Google",
@@ -1254,7 +1254,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1272,7 +1272,7 @@
   "phoneNote": null,
   "lat": 24.18323641,
   "lng": 120.66563509,
-  "placeId": null,
+  "placeId": "ChIJUUnWsTQWaTQRFRKEwVuGD4k",
   "rating": 4.8,
   "reviewCount": 11,
   "ratingSource": "Google",
@@ -1288,7 +1288,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1306,7 +1306,7 @@
   "phoneNote": null,
   "lat": 24.24092833,
   "lng": 120.57027109,
-  "placeId": null,
+  "placeId": "ChIJ23qp2fkUaTQRu7qKSFRvclo",
   "rating": 5,
   "reviewCount": 2,
   "ratingSource": "Google",
@@ -1322,7 +1322,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1340,7 +1340,7 @@
   "phoneNote": null,
   "lat": 24.18511523,
   "lng": 120.7016093,
-  "placeId": null,
+  "placeId": "ChIJPUmY9SY9aTQRkPZUUDzviIs",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1356,7 +1356,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1374,7 +1374,7 @@
   "phoneNote": null,
   "lat": 24.24326226,
   "lng": 120.52959427,
-  "placeId": null,
+  "placeId": "ChIJ8WU7egAVaTQRsitU_99eong",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1390,7 +1390,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1408,7 +1408,7 @@
   "phoneNote": null,
   "lat": 24.10387412,
   "lng": 120.67868628,
-  "placeId": null,
+  "placeId": "ChIJUYi_e8U9aTQRF-lAVEO3A54",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1424,7 +1424,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1442,7 +1442,7 @@
   "phoneNote": null,
   "lat": 24.10346732,
   "lng": 120.68525596,
-  "placeId": null,
+  "placeId": "ChIJZ5MTA3w9aTQRcon2S86FS7w",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -1458,7 +1458,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1476,7 +1476,7 @@
   "phoneNote": null,
   "lat": 24.14386576,
   "lng": 120.63469104,
-  "placeId": null,
+  "placeId": "ChIJ79Bvq8U9aTQRs-ayaWVfRnE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1492,7 +1492,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1510,7 +1510,7 @@
   "phoneNote": null,
   "lat": 24.18223674,
   "lng": 120.67195811,
-  "placeId": null,
+  "placeId": "ChIJm9TRq5UXaTQR7b3Pw9u6r7A",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1526,7 +1526,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1544,7 +1544,7 @@
   "phoneNote": null,
   "lat": 24.17072063,
   "lng": 120.65799929,
-  "placeId": null,
+  "placeId": "ChIJDQFaqCkWaTQR7URZTtGO_a0",
   "rating": 4,
   "reviewCount": 9,
   "ratingSource": "Google",
@@ -1560,7 +1560,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1578,7 +1578,7 @@
   "phoneNote": null,
   "lat": 24.1369015,
   "lng": 120.64333651,
-  "placeId": null,
+  "placeId": "ChIJFeHs7SY9aTQRa3pkP60pQDY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1594,7 +1594,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1748,7 +1748,7 @@
   "phoneNote": null,
   "lat": 24.06228491,
   "lng": 120.52470501,
-  "placeId": null,
+  "placeId": "ChIJPTOLkHBJaTQRHqPpNXjKqjs",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1764,7 +1764,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1782,7 +1782,7 @@
   "phoneNote": null,
   "lat": 24.06649314,
   "lng": 120.52796312,
-  "placeId": null,
+  "placeId": "ChIJ8QNkiH84aTQRBrMbvR65aw8",
   "rating": 5,
   "reviewCount": 2,
   "ratingSource": "Google",
@@ -1798,7 +1798,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1816,7 +1816,7 @@
   "phoneNote": null,
   "lat": 24.04760105,
   "lng": 120.44076836,
-  "placeId": null,
+  "placeId": "ChIJP0qHdwFGaTQRY7hgoQ6xLzI",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1832,7 +1832,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1850,7 +1850,7 @@
   "phoneNote": null,
   "lat": 23.95145982,
   "lng": 120.56940129,
-  "placeId": null,
+  "placeId": "ChIJyVgFZ7I3aTQRVpagWENG3P8",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1866,7 +1866,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1952,7 +1952,7 @@
   "phoneNote": null,
   "lat": 23.9857049,
   "lng": 120.68294671,
-  "placeId": null,
+  "placeId": "ChIJ4Spg0bMxaTQRivxzPywZA8E",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -1968,7 +1968,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -1986,7 +1986,7 @@
   "phoneNote": null,
   "lat": 23.98616206,
   "lng": 120.68334954,
-  "placeId": null,
+  "placeId": "ChIJoYZvAHQwaTQRzPbOCBc8Omg",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2002,7 +2002,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2020,7 +2020,7 @@
   "phoneNote": null,
   "lat": 23.95983718,
   "lng": 120.9678016,
-  "placeId": null,
+  "placeId": "ChIJf-el6ZHZaDQRoDBYspcTgTY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2036,7 +2036,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2054,7 +2054,7 @@
   "phoneNote": null,
   "lat": 23.68307374,
   "lng": 120.48103064,
-  "placeId": null,
+  "placeId": "ChIJsyPuSQC5bjQRwCs14JkXOR0",
   "rating": 5,
   "reviewCount": 16,
   "ratingSource": "Google",
@@ -2070,7 +2070,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2088,7 +2088,7 @@
   "phoneNote": null,
   "lat": 23.71289938,
   "lng": 120.54130035,
-  "placeId": null,
+  "placeId": "ChIJ1-odInHJbjQRWqQXy2uCuxo",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -2104,7 +2104,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2122,7 +2122,7 @@
   "phoneNote": null,
   "lat": 23.71723938,
   "lng": 120.55154284,
-  "placeId": null,
+  "placeId": "ChIJZR_yscbJbjQRlajXMiDV2xA",
   "rating": 4.9,
   "reviewCount": 19,
   "ratingSource": "Google",
@@ -2138,7 +2138,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2156,7 +2156,7 @@
   "phoneNote": null,
   "lat": 23.67814011,
   "lng": 120.47693326,
-  "placeId": null,
+  "placeId": "ChIJqawidMy5bjQRNn2_ZUq1LRE",
   "rating": 5,
   "reviewCount": 13,
   "ratingSource": "Google",
@@ -2172,7 +2172,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2190,7 +2190,7 @@
   "phoneNote": null,
   "lat": 23.70195649,
   "lng": 120.52924506,
-  "placeId": null,
+  "placeId": "ChIJ5YLhuuO3bjQRTmusVGQYmcg",
   "rating": 5,
   "reviewCount": 21,
   "ratingSource": "Google",
@@ -2206,7 +2206,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2224,7 +2224,7 @@
   "phoneNote": null,
   "lat": 24.57378889,
   "lng": 120.8383622,
-  "placeId": null,
+  "placeId": "ChIJedIJKmasaTQRIA1Ylz5Er5A",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2240,7 +2240,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2258,7 +2258,7 @@
   "phoneNote": null,
   "lat": 24.61211318,
   "lng": 120.78490664,
-  "placeId": null,
+  "placeId": "ChIJodkTbnquaTQRtoTQQlBmrKM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2274,7 +2274,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2292,7 +2292,7 @@
   "phoneNote": null,
   "lat": 24.57245874,
   "lng": 120.81987928,
-  "placeId": null,
+  "placeId": "ChIJ8RtK7s-taTQRdVI4PsU2nkY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2308,7 +2308,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2360,7 +2360,7 @@
   "phoneNote": null,
   "lat": 22.679239,
   "lng": 120.303301,
-  "placeId": null,
+  "placeId": "ChIJZwhCSAMFbjQRp72fx0T4Hk8",
   "rating": 4.2,
   "reviewCount": 1320,
   "ratingSource": "Google",
@@ -2376,7 +2376,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2394,7 +2394,7 @@
   "phoneNote": null,
   "lat": 22.628769,
   "lng": 120.32735,
-  "placeId": null,
+  "placeId": "ChIJ5dzIKlMFbjQR2H7j701N2Dk",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2410,7 +2410,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2428,7 +2428,7 @@
   "phoneNote": null,
   "lat": 22.662417,
   "lng": 120.316223,
-  "placeId": null,
+  "placeId": "ChIJsSR2PxkFbjQRmmMV-pV8F0M",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2444,7 +2444,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2462,7 +2462,7 @@
   "phoneNote": null,
   "lat": 22.679153,
   "lng": 120.320449,
-  "placeId": null,
+  "placeId": "ChIJwxGMUWwFbjQRf3FZ2m9zCD4",
   "rating": 4.8,
   "reviewCount": 25,
   "ratingSource": "Google",
@@ -2478,7 +2478,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2564,7 +2564,7 @@
   "phoneNote": null,
   "lat": 22.675641,
   "lng": 120.33405,
-  "placeId": null,
+  "placeId": "ChIJHxvR_UgFbjQRG5RbfU395ts",
   "rating": 5,
   "reviewCount": 5,
   "ratingSource": "Google",
@@ -2580,7 +2580,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2598,7 +2598,7 @@
   "phoneNote": null,
   "lat": 22.686763,
   "lng": 120.331513,
-  "placeId": null,
+  "placeId": "ChIJi4rzVAAFbjQRmyl3HbMQZJI",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2614,7 +2614,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2700,7 +2700,7 @@
   "phoneNote": null,
   "lat": 23.024875,
   "lng": 120.233819,
-  "placeId": null,
+  "placeId": "ChIJvXWhEiR3bjQRrZ7Ty_ON-iU",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2716,7 +2716,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2734,7 +2734,7 @@
   "phoneNote": null,
   "lat": 22.985846,
   "lng": 120.233127,
-  "placeId": null,
+  "placeId": "ChIJpxkxlrx2bjQRscyBCj-hdmg",
   "rating": 4.9,
   "reviewCount": 68,
   "ratingSource": "Facebook",
@@ -2750,7 +2750,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2768,7 +2768,7 @@
   "phoneNote": null,
   "lat": 22.987584,
   "lng": 120.176119,
-  "placeId": null,
+  "placeId": "ChIJD77ZXm53bjQR5wBmUGTaTp0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2784,7 +2784,7 @@
   "source": "teslatw-club",
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2836,7 +2836,7 @@
   "phoneNote": null,
   "lat": 22.96188,
   "lng": 120.193879,
-  "placeId": null,
+  "placeId": "ChIJF53N_UF1bjQRFbH1geiCrN0",
   "rating": 5,
   "reviewCount": 3,
   "ratingSource": "Google",
@@ -2852,7 +2852,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2870,7 +2870,7 @@
   "phoneNote": null,
   "lat": 22.958821,
   "lng": 120.240909,
-  "placeId": null,
+  "placeId": "ChIJCfSuIB90bjQRWac92INOkZ8",
   "rating": 4.9,
   "reviewCount": 9,
   "ratingSource": "Google",
@@ -2886,7 +2886,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2938,7 +2938,7 @@
   "phoneNote": null,
   "lat": 23.464853,
   "lng": 120.420996,
-  "placeId": null,
+  "placeId": "ChIJBewRJ5uXbjQR4ADsRuYCOTw",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2954,7 +2954,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -2972,7 +2972,7 @@
   "phoneNote": null,
   "lat": 23.484936,
   "lng": 120.436862,
-  "placeId": null,
+  "placeId": "ChIJgZtwdIWWbjQR00WBmOaUIoY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -2988,7 +2988,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3040,7 +3040,7 @@
   "phoneNote": null,
   "lat": 22.692053,
   "lng": 120.502611,
-  "placeId": null,
+  "placeId": "ChIJb6iZ0LoXbjQRlrEsWJ7Aqbs",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3056,7 +3056,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3074,7 +3074,7 @@
   "phoneNote": null,
   "lat": 22.675793,
   "lng": 120.478101,
-  "placeId": null,
+  "placeId": "ChIJEZUHbXcXbjQRbLA-FVpu3nk",
   "rating": 5,
   "reviewCount": 11,
   "ratingSource": "Google",
@@ -3090,7 +3090,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3108,7 +3108,7 @@
   "phoneNote": null,
   "lat": 22.668924,
   "lng": 120.496197,
-  "placeId": null,
+  "placeId": "ChIJF7PiAY8XbjQRGizL-RZW9A4",
   "rating": 5,
   "reviewCount": 10,
   "ratingSource": "Google",
@@ -3124,7 +3124,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3142,7 +3142,7 @@
   "phoneNote": null,
   "lat": 24.751142,
   "lng": 121.737465,
-  "placeId": null,
+  "placeId": "ChIJ8dR76JXkZzQRdPClNmlJvE4",
   "rating": 5,
   "reviewCount": 12,
   "ratingSource": "Google",
@@ -3158,7 +3158,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3176,7 +3176,7 @@
   "phoneNote": null,
   "lat": 24.671889,
   "lng": 121.767729,
-  "placeId": null,
+  "placeId": "ChIJBaDEJn3mZzQR2Axm4N5-MOE",
   "rating": 5,
   "reviewCount": 6,
   "ratingSource": "Google",
@@ -3192,7 +3192,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3210,7 +3210,7 @@
   "phoneNote": null,
   "lat": 24.669798,
   "lng": 121.771425,
-  "placeId": null,
+  "placeId": "ChIJJX9frmTmZzQRvR-N0RoP9Es",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3226,7 +3226,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3244,7 +3244,7 @@
   "phoneNote": null,
   "lat": 24.70202,
   "lng": 121.769744,
-  "placeId": null,
+  "placeId": "ChIJ2_0MDMrlZzQRFrDNC_0fssM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3260,7 +3260,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3278,7 +3278,7 @@
   "phoneNote": null,
   "lat": 24.750695,
   "lng": 121.750469,
-  "placeId": null,
+  "placeId": "ChIJrzCzscHlZzQRIRj-UUo9zvY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3294,7 +3294,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3346,7 +3346,7 @@
   "phoneNote": null,
   "lat": 23.964458,
   "lng": 121.590384,
-  "placeId": null,
+  "placeId": "ChIJe7OaL4SfaDQRhWrB17K8Db4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3362,7 +3362,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3380,7 +3380,7 @@
   "phoneNote": null,
   "lat": 23.964415,
   "lng": 121.590449,
-  "placeId": null,
+  "placeId": "ChIJ4xlVMgCfaDQRA36fqvnc7BU",
   "rating": 1,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -3396,7 +3396,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3414,7 +3414,7 @@
   "phoneNote": null,
   "lat": 23.967262,
   "lng": 121.592775,
-  "placeId": null,
+  "placeId": "ChIJ-4zJaoWfaDQR7rxb7-AQ-yc",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3430,7 +3430,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3482,7 +3482,7 @@
   "phoneNote": null,
   "lat": 22.768428,
   "lng": 121.13695,
-  "placeId": null,
+  "placeId": "ChIJl2XNDCO5bzQR6tRcQiPdO0k",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -3498,7 +3498,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3516,7 +3516,7 @@
   "phoneNote": null,
   "lat": 22.748533,
   "lng": 121.133888,
-  "placeId": null,
+  "placeId": "ChIJsYTOCQW5bzQRONbvR4nJbxo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3532,7 +3532,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3550,7 +3550,7 @@
   "phoneNote": null,
   "lat": 22.754389,
   "lng": 121.126529,
-  "placeId": null,
+  "placeId": "ChIJLYXwXHC5bzQRT1IMLFGJYWk",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3566,7 +3566,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3584,7 +3584,7 @@
   "phoneNote": null,
   "lat": 22.760417,
   "lng": 121.146296,
-  "placeId": null,
+  "placeId": "ChIJ_dbwK1a5bzQRNyafLnvP1Jg",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3600,7 +3600,7 @@
   "source": null,
   "dataDate": "2026-12-02",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3652,7 +3652,7 @@
   "phoneNote": null,
   "lat": 25.028055,
   "lng": 121.465884,
-  "placeId": null,
+  "placeId": "ChIJd8qFKxWoQjQRiGmyPBuNnNc",
   "rating": 4.2,
   "reviewCount": 52,
   "ratingSource": "Google",
@@ -3668,7 +3668,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3686,7 +3686,7 @@
   "phoneNote": null,
   "lat": 24.939856,
   "lng": 121.297304,
-  "placeId": null,
+  "placeId": "ChIJqc_ItUgZaDQREM0ccZRFAps",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -3702,8 +3702,9 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "CLOSED_TEMPORARILY",
   "warnings": [
+   "Google 地圖顯示「暫時歇業」，出發前務必先致電確認。",
    "有停業傳聞（未證實），出發前請先致電確認。"
   ]
  },
@@ -3964,7 +3965,7 @@
   "phoneNote": null,
   "lat": 25.054265,
   "lng": 121.568173,
-  "placeId": null,
+  "placeId": "ChIJhRTqBJGrQjQRHl_9rUc7_68",
   "rating": 4.9,
   "reviewCount": 46,
   "ratingSource": "Google",
@@ -3980,7 +3981,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -3998,7 +3999,7 @@
   "phoneNote": null,
   "lat": 25.045586,
   "lng": 121.567313,
-  "placeId": null,
+  "placeId": "ChIJk906ur2rQjQRhlQdRpdPiDU",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4014,7 +4015,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4032,7 +4033,7 @@
   "phoneNote": null,
   "lat": 25.083732,
   "lng": 121.51234,
-  "placeId": null,
+  "placeId": "ChIJacC0zLOvQjQRKz3lPPR9IvM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4048,7 +4049,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4066,7 +4067,7 @@
   "phoneNote": null,
   "lat": 24.98299,
   "lng": 121.565601,
-  "placeId": null,
+  "placeId": "ChIJIdFOrdgBaDQRdCih-T_-BL8",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4082,7 +4083,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4100,7 +4101,7 @@
   "phoneNote": null,
   "lat": 25.022316,
   "lng": 121.543269,
-  "placeId": null,
+  "placeId": "ChIJM3txuz2rQjQReuJ40Reb2sM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4116,7 +4117,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4746,7 +4747,7 @@
   "phoneNote": null,
   "lat": 25.052004,
   "lng": 121.459587,
-  "placeId": null,
+  "placeId": "ChIJpRWjOACpQjQR-b26QPn8-dI",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4762,7 +4763,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4780,7 +4781,7 @@
   "phoneNote": null,
   "lat": 25.032787,
   "lng": 121.422354,
-  "placeId": null,
+  "placeId": "ChIJDwgCVJOnQjQReNZYmGuBP5k",
   "rating": 4.8,
   "reviewCount": 13,
   "ratingSource": "Google",
@@ -4796,7 +4797,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4814,7 +4815,7 @@
   "phoneNote": null,
   "lat": 25.030678,
   "lng": 121.439311,
-  "placeId": null,
+  "placeId": "ChIJCyrkyOanQjQRUNfSMke4lWU",
   "rating": 4.9,
   "reviewCount": 16,
   "ratingSource": "Google",
@@ -4830,7 +4831,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4848,7 +4849,7 @@
   "phoneNote": null,
   "lat": 25.017614,
   "lng": 121.434965,
-  "placeId": null,
+  "placeId": "ChIJE_pLIuWnQjQR4_A3IlN1oUY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4864,7 +4865,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4882,7 +4883,7 @@
   "phoneNote": null,
   "lat": 25.029496,
   "lng": 121.412893,
-  "placeId": null,
+  "placeId": "ChIJGUQl34-nQjQR9300TYG94Js",
   "rating": 5,
   "reviewCount": 2,
   "ratingSource": "Google",
@@ -4898,7 +4899,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4916,7 +4917,7 @@
   "phoneNote": null,
   "lat": 25.010288,
   "lng": 121.412433,
-  "placeId": null,
+  "placeId": "ChIJAYHeomodaDQRV4PFDn3Alpo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4932,7 +4933,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4950,7 +4951,7 @@
   "phoneNote": null,
   "lat": 25.024828,
   "lng": 121.412859,
-  "placeId": null,
+  "placeId": "ChIJlU9eisSnQjQRuusn_sQeJ0Q",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -4966,7 +4967,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -4984,7 +4985,7 @@
   "phoneNote": null,
   "lat": 25.025432,
   "lng": 121.41263,
-  "placeId": null,
+  "placeId": "ChIJ5SDxSI-nQjQRWIc-b9jUmq4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -5000,7 +5001,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6117,7 +6118,7 @@
   "phoneNote": null,
   "lat": 24.206003,
   "lng": 120.70979,
-  "placeId": null,
+  "placeId": "ChIJlcGPyH0XaTQR11yR0qnukxA",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -6133,7 +6134,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6151,7 +6152,7 @@
   "phoneNote": null,
   "lat": 24.213372,
   "lng": 120.705399,
-  "placeId": null,
+  "placeId": "ChIJJ8NKjmQXaTQR-o18-kxczdc",
   "rating": 5,
   "reviewCount": 31,
   "ratingSource": "Google",
@@ -6167,7 +6168,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6185,7 +6186,7 @@
   "phoneNote": null,
   "lat": 24.213307,
   "lng": 120.682527,
-  "placeId": null,
+  "placeId": "ChIJdemnjw4XaTQRLrlEgtJD8gU",
   "rating": 5,
   "reviewCount": 5,
   "ratingSource": "Google",
@@ -6201,7 +6202,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6219,7 +6220,7 @@
   "phoneNote": null,
   "lat": 24.216007,
   "lng": 120.703277,
-  "placeId": null,
+  "placeId": "ChIJAy4vi2UXaTQRYgOGuuG9I0E",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -6235,7 +6236,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6253,7 +6254,7 @@
   "phoneNote": null,
   "lat": 24.198768,
   "lng": 120.656044,
-  "placeId": null,
+  "placeId": "ChIJYTC8ok8WaTQRBP_8rxlNQ4w",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -6269,7 +6270,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6593,7 +6594,7 @@
   "phoneNote": null,
   "lat": 24.201369,
   "lng": 120.682608,
-  "placeId": null,
+  "placeId": "ChIJk-VgkXkXaTQRkSrTOMOX87Q",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -6609,7 +6610,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -6763,7 +6764,7 @@
   "phoneNote": null,
   "lat": 24.237362,
   "lng": 120.706554,
-  "placeId": null,
+  "placeId": "ChIJ0-bnUlEXaTQRHKo0mGyv5GY",
   "rating": 4.9,
   "reviewCount": 19,
   "ratingSource": "Google",
@@ -6779,7 +6780,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7309,7 +7310,7 @@
   "phoneNote": null,
   "lat": 24.069427,
   "lng": 120.438317,
-  "placeId": null,
+  "placeId": "ChIJFe6eAXVGaTQR8A2nkhw2DaA",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7325,7 +7326,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7343,7 +7344,7 @@
   "phoneNote": null,
   "lat": 24.049551,
   "lng": 120.441924,
-  "placeId": null,
+  "placeId": "ChIJj0Tz-wNGaTQRRFTZDlL9ZHI",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7359,7 +7360,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7377,7 +7378,7 @@
   "phoneNote": null,
   "lat": 24.048444,
   "lng": 120.473298,
-  "placeId": null,
+  "placeId": "ChIJV2UT1TFGaTQRqQwwGvjXJO4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7393,7 +7394,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7411,7 +7412,7 @@
   "phoneNote": null,
   "lat": 23.961652,
   "lng": 120.584661,
-  "placeId": null,
+  "placeId": "ChIJE2eguPo2aTQRwBI5ixI5rls",
   "rating": 5,
   "reviewCount": 9,
   "ratingSource": "Google",
@@ -7427,7 +7428,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7445,7 +7446,7 @@
   "phoneNote": null,
   "lat": 23.965242,
   "lng": 120.566397,
-  "placeId": null,
+  "placeId": "ChIJ61QI7FA2aTQR0kTVPEY-Zk0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7461,7 +7462,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7479,7 +7480,7 @@
   "phoneNote": null,
   "lat": 23.953765,
   "lng": 120.567704,
-  "placeId": null,
+  "placeId": "ChIJhXO2iGc2aTQRHZZUAjqVOQY",
   "rating": 5,
   "reviewCount": 4,
   "ratingSource": "Google",
@@ -7495,7 +7496,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7649,7 +7650,7 @@
   "phoneNote": null,
   "lat": 23.985429,
   "lng": 120.682301,
-  "placeId": null,
+  "placeId": "ChIJaRu7Q3EwaTQRy5rVHm7nn3k",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7665,7 +7666,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7683,7 +7684,7 @@
   "phoneNote": null,
   "lat": 23.983631,
   "lng": 120.689238,
-  "placeId": null,
+  "placeId": "ChIJlWGbtQwwaTQResgsYD36shE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7699,7 +7700,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7717,7 +7718,7 @@
   "phoneNote": null,
   "lat": 23.986479,
   "lng": 120.679821,
-  "placeId": null,
+  "placeId": "ChIJHdwC0XAwaTQRBns5_6CzX3w",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7733,7 +7734,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7751,7 +7752,7 @@
   "phoneNote": null,
   "lat": 23.959085,
   "lng": 120.681169,
-  "placeId": null,
+  "placeId": "ChIJc9c_unEwaTQRrgHJB-OybYg",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7767,7 +7768,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7785,7 +7786,7 @@
   "phoneNote": null,
   "lat": 23.978,
   "lng": 120.675161,
-  "placeId": null,
+  "placeId": "ChIJL5uOMjIxaTQRFndQu1SwA1Q",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7801,7 +7802,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -7819,7 +7820,7 @@
   "phoneNote": null,
   "lat": 23.977372,
   "lng": 120.706584,
-  "placeId": null,
+  "placeId": "ChIJRZDvYwMwaTQRD06M9oWnoqM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -7835,7 +7836,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8023,7 +8024,7 @@
   "phoneNote": null,
   "lat": 23.670286,
   "lng": 120.475722,
-  "placeId": null,
+  "placeId": "ChIJFR2ZgLa5bjQR7_yZKGLRdAo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8039,7 +8040,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8057,7 +8058,7 @@
   "phoneNote": null,
   "lat": 23.710149,
   "lng": 120.42767,
-  "placeId": null,
+  "placeId": "ChIJJbMw066wbjQRR5MXXPj2K_k",
   "rating": 4.4,
   "reviewCount": 5,
   "ratingSource": "Google",
@@ -8073,7 +8074,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8091,7 +8092,7 @@
   "phoneNote": null,
   "lat": 23.725372,
   "lng": 120.409344,
-  "placeId": null,
+  "placeId": "ChIJ91REQbCwbjQRx5JBzzL3LGM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8107,7 +8108,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8125,7 +8126,7 @@
   "phoneNote": null,
   "lat": 23.699353,
   "lng": 120.424794,
-  "placeId": null,
+  "placeId": "ChIJGRp98wW6bjQRgSQgmW8KHgY",
   "rating": 4.8,
   "reviewCount": 5,
   "ratingSource": "Google",
@@ -8141,7 +8142,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8159,7 +8160,7 @@
   "phoneNote": null,
   "lat": 23.717249,
   "lng": 120.424205,
-  "placeId": null,
+  "placeId": "ChIJx14qp7qwbjQR3lMrf6al9Y4",
   "rating": 5,
   "reviewCount": 18,
   "ratingSource": "Google",
@@ -8175,7 +8176,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8193,7 +8194,7 @@
   "phoneNote": null,
   "lat": 23.705562,
   "lng": 120.430153,
-  "placeId": null,
+  "placeId": "ChIJ96hmH6qwbjQR84yuoGTCi8I",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8209,7 +8210,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8227,7 +8228,7 @@
   "phoneNote": null,
   "lat": 23.782449,
   "lng": 120.452776,
-  "placeId": null,
+  "placeId": "ChIJI7yOYIG3bjQRvQmHrvSxPYo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8243,7 +8244,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8295,7 +8296,7 @@
   "phoneNote": null,
   "lat": 24.563752,
   "lng": 120.844794,
-  "placeId": null,
+  "placeId": "ChIJobWbS2OsaTQRnL1arhn7W7E",
   "rating": 5,
   "reviewCount": 43,
   "ratingSource": "Google",
@@ -8311,7 +8312,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8329,7 +8330,7 @@
   "phoneNote": null,
   "lat": 24.619372,
   "lng": 120.801497,
-  "placeId": null,
+  "placeId": "ChIJodkTbnquaTQRkY3dgJDyQ_o",
   "rating": 5,
   "reviewCount": 5,
   "ratingSource": "Google",
@@ -8345,7 +8346,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8363,7 +8364,7 @@
   "phoneNote": null,
   "lat": 24.615723,
   "lng": 120.79561,
-  "placeId": null,
+  "placeId": "ChIJkdjNMGOuaTQRuqr0YIh8Jf4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8379,7 +8380,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8397,7 +8398,7 @@
   "phoneNote": null,
   "lat": 24.601158,
   "lng": 120.781498,
-  "placeId": null,
+  "placeId": "ChIJ9cl2ZwCvaTQRQjzYWT249Rg",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8413,7 +8414,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8431,7 +8432,7 @@
   "phoneNote": null,
   "lat": 24.526137,
   "lng": 120.819406,
-  "placeId": null,
+  "placeId": "ChIJcbZfE8-raTQRXfebRhdZ9_s",
   "rating": 4.9,
   "reviewCount": 22,
   "ratingSource": "Google",
@@ -8447,7 +8448,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8465,7 +8466,7 @@
   "phoneNote": null,
   "lat": 24.61653,
   "lng": 120.791901,
-  "placeId": null,
+  "placeId": "ChIJvXi42GSuaTQRyuz6yyhcTOQ",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8481,7 +8482,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8499,7 +8500,7 @@
   "phoneNote": null,
   "lat": 24.567502,
   "lng": 120.75717,
-  "placeId": null,
+  "placeId": "ChIJ18a4BtaoaTQRUqKMbNr73c0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8515,7 +8516,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8533,7 +8534,7 @@
   "phoneNote": null,
   "lat": 24.492233,
   "lng": 120.828174,
-  "placeId": null,
+  "placeId": "ChIJCW6Nv2qqaTQRDfYA96BXtgY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8549,7 +8550,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8567,7 +8568,7 @@
   "phoneNote": null,
   "lat": 24.611389,
   "lng": 120.795482,
-  "placeId": null,
+  "placeId": "ChIJfWINsnyuaTQRwZFrwDKUrj8",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8583,7 +8584,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8601,7 +8602,7 @@
   "phoneNote": null,
   "lat": 24.601523,
   "lng": 120.779498,
-  "placeId": null,
+  "placeId": "ChIJl8GNvfKuaTQRun3XtlsXx0w",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8617,7 +8618,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8863,7 +8864,7 @@
   "phoneNote": null,
   "lat": 22.690659,
   "lng": 120.312847,
-  "placeId": null,
+  "placeId": "ChIJ7Rrr6yMFbjQRhT78yYkT5_w",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -8879,7 +8880,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8897,7 +8898,7 @@
   "phoneNote": null,
   "lat": 22.688081,
   "lng": 120.318093,
-  "placeId": null,
+  "placeId": "ChIJfQeVPwAFbjQRgSi7yT9T8d8",
   "rating": 5,
   "reviewCount": 17,
   "ratingSource": "Google",
@@ -8913,7 +8914,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8931,7 +8932,7 @@
   "phoneNote": null,
   "lat": 22.676967,
   "lng": 120.309151,
-  "placeId": null,
+  "placeId": "ChIJQzBjnBIFbjQRO9vv2sw4-sQ",
   "rating": 5,
   "reviewCount": 34,
   "ratingSource": "Google",
@@ -8947,7 +8948,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8965,7 +8966,7 @@
   "phoneNote": null,
   "lat": 22.658172,
   "lng": 120.314606,
-  "placeId": null,
+  "placeId": "ChIJqQ-Y1x0FbjQRp4DPQe-TMQs",
   "rating": 5,
   "reviewCount": 2,
   "ratingSource": "Google",
@@ -8981,7 +8982,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -8999,7 +9000,7 @@
   "phoneNote": null,
   "lat": 22.670336,
   "lng": 120.29297,
-  "placeId": null,
+  "placeId": "ChIJs4RwvqgFbjQR3isgp102_JE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9015,7 +9016,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9033,7 +9034,7 @@
   "phoneNote": null,
   "lat": 22.628109,
   "lng": 120.349067,
-  "placeId": null,
+  "placeId": "ChIJiSaV_DUbbjQRCV2lvPkaHbY",
   "rating": 4.7,
   "reviewCount": 18,
   "ratingSource": "Google",
@@ -9049,7 +9050,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9067,7 +9068,7 @@
   "phoneNote": null,
   "lat": 22.563739,
   "lng": 120.35508,
-  "placeId": null,
+  "placeId": "ChIJhUQshtccbjQR8GCDEbJqOPE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9083,7 +9084,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9451,7 +9452,7 @@
   "phoneNote": null,
   "lat": 22.962451,
   "lng": 120.192632,
-  "placeId": null,
+  "placeId": "ChIJbTeNxMd1bjQRDbawwtPu4SU",
   "rating": 5,
   "reviewCount": 21,
   "ratingSource": "Google",
@@ -9467,7 +9468,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9485,7 +9486,7 @@
   "phoneNote": null,
   "lat": 22.962138,
   "lng": 120.189198,
-  "placeId": null,
+  "placeId": "ChIJTwWkXcd1bjQRSW_q_qQxfRg",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9501,7 +9502,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9519,7 +9520,7 @@
   "phoneNote": null,
   "lat": 22.935026,
   "lng": 120.187395,
-  "placeId": null,
+  "placeId": "ChIJhaoGE0R1bjQRn8Lrs1Lbvw4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9535,7 +9536,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9553,7 +9554,7 @@
   "phoneNote": null,
   "lat": 22.984259,
   "lng": 120.180008,
-  "placeId": null,
+  "placeId": "ChIJm2EWJeB1bjQRBeST-0qgeco",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9569,7 +9570,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9587,7 +9588,7 @@
   "phoneNote": null,
   "lat": 22.950759,
   "lng": 120.195812,
-  "placeId": null,
+  "placeId": "ChIJa0_hVgt1bjQRKWE1JX98O9M",
   "rating": 4.9,
   "reviewCount": 8,
   "ratingSource": "Google",
@@ -9603,7 +9604,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9621,7 +9622,7 @@
   "phoneNote": null,
   "lat": 22.961146,
   "lng": 120.190608,
-  "placeId": null,
+  "placeId": "ChIJZ5y4f8d1bjQR4URsPtq-c9M",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -9637,7 +9638,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9655,7 +9656,7 @@
   "phoneNote": null,
   "lat": 22.933221,
   "lng": 120.177671,
-  "placeId": null,
+  "placeId": "ChIJf21dQHJ1bjQRQv5aEyKjid8",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9671,7 +9672,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -9689,7 +9690,7 @@
   "phoneNote": null,
   "lat": 22.942637,
   "lng": 120.18219,
-  "placeId": null,
+  "placeId": "ChIJFznBx311bjQRvgzkTuRjcdc",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -9705,7 +9706,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10408,7 +10409,7 @@
   "phoneNote": null,
   "lat": 22.690228,
   "lng": 120.503114,
-  "placeId": null,
+  "placeId": "ChIJ66OZRrgXbjQRW4JP99Mlgv4",
   "rating": 4.8,
   "reviewCount": 90,
   "ratingSource": "Google",
@@ -10424,7 +10425,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10442,7 +10443,7 @@
   "phoneNote": null,
   "lat": 22.673605,
   "lng": 120.478093,
-  "placeId": null,
+  "placeId": "ChIJJ2T6EXkXbjQRIUMAdjdObr0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10458,7 +10459,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10476,7 +10477,7 @@
   "phoneNote": null,
   "lat": 22.684934,
   "lng": 120.494221,
-  "placeId": null,
+  "placeId": "ChIJEYG2Or0XbjQRAkIQYPg-F58",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10492,7 +10493,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10510,7 +10511,7 @@
   "phoneNote": null,
   "lat": 22.66839,
   "lng": 120.494013,
-  "placeId": null,
+  "placeId": "ChIJyXq-zpYXbjQRlupjK2mI8hw",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10526,7 +10527,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10544,7 +10545,7 @@
   "phoneNote": null,
   "lat": 22.642493,
   "lng": 120.49858,
-  "placeId": null,
+  "placeId": "ChIJGYWKICAYbjQRUxjpaIM7rIE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10560,7 +10561,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10578,7 +10579,7 @@
   "phoneNote": null,
   "lat": 22.668986,
   "lng": 120.474653,
-  "placeId": null,
+  "placeId": "ChIJ5c3HTXwXbjQRhFzLgO-tRP4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10594,7 +10595,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10612,7 +10613,7 @@
   "phoneNote": null,
   "lat": 22.675394,
   "lng": 120.478333,
-  "placeId": null,
+  "placeId": "ChIJc_1r13kXbjQRWckwKi26QK0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10628,7 +10629,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10646,7 +10647,7 @@
   "phoneNote": null,
   "lat": 22.668217,
   "lng": 120.496767,
-  "placeId": null,
+  "placeId": "ChIJQdvg5I4XbjQR2KjIHmb0x8w",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10662,7 +10663,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10680,7 +10681,7 @@
   "phoneNote": null,
   "lat": 22.666111,
   "lng": 120.488839,
-  "placeId": null,
+  "placeId": "ChIJpSrcwoYXbjQRdT3SHCqb4GE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10696,7 +10697,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10714,7 +10715,7 @@
   "phoneNote": null,
   "lat": 24.69472,
   "lng": 121.761269,
-  "placeId": null,
+  "placeId": "ChIJkT1MaTLkZzQRlBbcGCj9dsU",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10730,7 +10731,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10748,7 +10749,7 @@
   "phoneNote": null,
   "lat": 24.669625,
   "lng": 121.771662,
-  "placeId": null,
+  "placeId": "ChIJ_QCssWTmZzQR-wZqnBNcgSg",
   "rating": 5,
   "reviewCount": 4,
   "ratingSource": "Google",
@@ -10764,7 +10765,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10782,7 +10783,7 @@
   "phoneNote": null,
   "lat": 24.671892,
   "lng": 121.760028,
-  "placeId": null,
+  "placeId": "ChIJM5foitPlZzQRltXtjknlmgo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10798,7 +10799,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10816,7 +10817,7 @@
   "phoneNote": null,
   "lat": 24.669062,
   "lng": 121.77156,
-  "placeId": null,
+  "placeId": "ChIJqz7FOvHnZzQRf3ufz1EGXEY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10832,7 +10833,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10850,7 +10851,7 @@
   "phoneNote": null,
   "lat": 24.761801,
   "lng": 121.779711,
-  "placeId": null,
+  "placeId": "ChIJwaGYHTPlZzQR3oy9o-nVoC0",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10866,7 +10867,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10884,7 +10885,7 @@
   "phoneNote": null,
   "lat": 24.749922,
   "lng": 121.755572,
-  "placeId": null,
+  "placeId": "ChIJbXrXEN3kZzQRuRbtI5Nu02E",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10900,7 +10901,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10918,7 +10919,7 @@
   "phoneNote": null,
   "lat": 24.668808,
   "lng": 121.741733,
-  "placeId": null,
+  "placeId": "ChIJNZ6h0b_mZzQRxFinStTH1l4",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10934,7 +10935,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10952,7 +10953,7 @@
   "phoneNote": null,
   "lat": 23.980453,
   "lng": 121.600012,
-  "placeId": null,
+  "placeId": "ChIJH2HWhr6faDQRH-kBJ3G6g4Y",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -10968,7 +10969,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -10986,7 +10987,7 @@
   "phoneNote": null,
   "lat": 23.987298,
   "lng": 121.609823,
-  "placeId": null,
+  "placeId": "ChIJD93LcDyfaDQRgpGZ7qMeD5M",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11002,7 +11003,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11020,7 +11021,7 @@
   "phoneNote": null,
   "lat": 23.979416,
   "lng": 121.602303,
-  "placeId": null,
+  "placeId": "ChIJgW56Bb6faDQRM6pU9g2NeCc",
   "rating": 4.8,
   "reviewCount": 21,
   "ratingSource": "Google",
@@ -11036,7 +11037,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11054,7 +11055,7 @@
   "phoneNote": null,
   "lat": 23.965369,
   "lng": 121.591307,
-  "placeId": null,
+  "placeId": "ChIJsTiDtIWfaDQRUll_FB2vhoo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11070,7 +11071,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11088,7 +11089,7 @@
   "phoneNote": null,
   "lat": 23.973789,
   "lng": 121.604711,
-  "placeId": null,
+  "placeId": "ChIJdbc1gvSfaDQROgS3i3lH7rE",
   "rating": 5,
   "reviewCount": 1,
   "ratingSource": "Google",
@@ -11104,7 +11105,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11122,7 +11123,7 @@
   "phoneNote": null,
   "lat": 22.755753,
   "lng": 121.129559,
-  "placeId": null,
+  "placeId": "ChIJK5Eo6D25bzQRsML9LDU3_y4",
   "rating": 5,
   "reviewCount": 7,
   "ratingSource": "Google",
@@ -11138,7 +11139,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11156,7 +11157,7 @@
   "phoneNote": null,
   "lat": 22.757126,
   "lng": 121.15157,
-  "placeId": null,
+  "placeId": "ChIJGzuTYj-5bzQRe47yZEAUXUM",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11172,7 +11173,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11190,7 +11191,7 @@
   "phoneNote": null,
   "lat": 22.749361,
   "lng": 121.13648,
-  "placeId": null,
+  "placeId": "ChIJ4SPyUwW5bzQRlW_ATLHKAgU",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11206,7 +11207,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11224,7 +11225,7 @@
   "phoneNote": null,
   "lat": 22.754496,
   "lng": 121.132495,
-  "placeId": null,
+  "placeId": "ChIJ--ir7Q65bzQRimGmH-DvnQE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11240,7 +11241,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11258,7 +11259,7 @@
   "phoneNote": null,
   "lat": 22.778354,
   "lng": 121.127196,
-  "placeId": null,
+  "placeId": "ChIJ0RZcFX-5bzQRCKOINHh063o",
   "rating": 4.9,
   "reviewCount": 7,
   "ratingSource": "Google",
@@ -11274,7 +11275,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11292,7 +11293,7 @@
   "phoneNote": null,
   "lat": 22.763345,
   "lng": 121.143792,
-  "placeId": null,
+  "placeId": "ChIJJdAfwmu5bzQR1hCG8kskI9U",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11308,7 +11309,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11326,7 +11327,7 @@
   "phoneNote": null,
   "lat": 22.76805,
   "lng": 121.139871,
-  "placeId": null,
+  "placeId": "ChIJb-gKBG-5bzQR0BUP08JbGGQ",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11342,7 +11343,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11360,7 +11361,7 @@
   "phoneNote": null,
   "lat": 22.754305,
   "lng": 121.132854,
-  "placeId": null,
+  "placeId": "ChIJmc2l7Q65bzQRnb1LSHaaZGo",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11376,7 +11377,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11394,7 +11395,7 @@
   "phoneNote": null,
   "lat": 22.762429,
   "lng": 121.136943,
-  "placeId": null,
+  "placeId": "ChIJUQ3qfG25bzQRcVQ30V40nxw",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11410,7 +11411,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11428,7 +11429,7 @@
   "phoneNote": null,
   "lat": 22.741929,
   "lng": 121.133153,
-  "placeId": null,
+  "placeId": "ChIJiRwGVAK5bzQR9QAsQA2PLVY",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11444,7 +11445,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
@@ -11462,7 +11463,7 @@
   "phoneNote": null,
   "lat": 22.74507,
   "lng": 121.141127,
-  "placeId": null,
+  "placeId": "ChIJCxpk-Bu5bzQR_4aX0U7ysKE",
   "rating": null,
   "reviewCount": null,
   "ratingSource": null,
@@ -11478,7 +11479,7 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "data",
-  "businessStatus": null,
+  "businessStatus": "OPERATIONAL",
   "warnings": []
  },
  {
