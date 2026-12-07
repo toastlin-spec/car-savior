@@ -1,0 +1,45 @@
+# 檢查 iOS 專案能不能編譯（iPhone 模擬器版、不簽章）。
+# 這個 workflow 不會產生能上架的版本：上架要在 Mac 上用 Xcode 封存（Archive）並上傳，見 docs/app-store.md。
+name: Build iOS (simulator)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ios/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'capacitor.config.ts'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Xcode version
+        run: xcodebuild -version
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Build for iPhone simulator
+        working-directory: ios/App
+        run: |
+          xcodebuild -project App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 \
+            || { grep -E 'error:' build.log | sort -u | head -50; tail -n 60 build.log; exit 1; }
+          tail -n 5 build.log

@@ -3,7 +3,7 @@ import shopsJson from '../../data/shops.json';
 import type { Shop } from '../../types';
 import type { ShopResult } from '../geo';
 import type { OpenStatus } from '../hours';
-import { compareResults, countyCenters, distanceKm, searchShops } from '../geo';
+import { compareResults, countyCenters, distanceKm, isInTaiwan, searchShops } from '../geo';
 import { DEFAULT_FILTERS, parseSearch, resultsPath } from '../searchParams';
 
 const shops = shopsJson as Shop[];
@@ -213,5 +213,27 @@ describe('網址參數', () => {
     };
     const qs = resultsPath(state).split('?')[1];
     expect(parseSearch(new URLSearchParams(qs))).toEqual(state);
+  });
+});
+
+describe('isInTaiwan（在國外定位時改請使用者選縣市）', () => {
+  it('台灣本島、離島都算', () => {
+    for (const p of [
+      { lat: 25.0375, lng: 121.5637 }, // 台北
+      { lat: 22.0, lng: 120.75 }, // 墾丁
+      { lat: 23.57, lng: 119.58 }, // 澎湖
+      { lat: 24.43, lng: 118.32 }, // 金門
+      { lat: 26.16, lng: 119.95 }, // 馬祖
+    ]) expect(isInTaiwan(p)).toBe(true);
+  });
+
+  it('國外不算', () => {
+    expect(isInTaiwan({ lat: 37.3349, lng: -122.009 })).toBe(false); // 美國加州
+    expect(isInTaiwan({ lat: 35.68, lng: 139.76 })).toBe(false); // 東京
+    expect(isInTaiwan({ lat: 22.32, lng: 114.17 })).toBe(false); // 香港
+  });
+
+  it('所有店家的座標都在台灣', () => {
+    expect(shops.filter((s) => s.lat != null && !isInTaiwan({ lat: s.lat, lng: s.lng! })).map((s) => s.name)).toEqual([]);
   });
 });

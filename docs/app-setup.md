@@ -66,7 +66,9 @@ iOS 一定要在 **Mac + Xcode** 上建置，這個專案的雲端環境沒辦�
    - 免費 Apple ID：只能裝在自己手機，7 天後要重新安裝
    - Apple Developer Program（US$99／年）：可以用 TestFlight 給別人測試、上架 App Store
 
-權限說明（定位、相機、相簿）已經用繁體中文寫在 `ios/App/App/Info.plist`。
+權限說明（定位、相機、相簿）已經用繁體中文寫在 `ios/App/App/Info.plist`。App 設定為只支援 iPhone（在 iPad 上以 iPhone 模式執行），上架不需要 iPad 截圖。
+
+每次 iOS 專案有改動，GitHub Actions 的「Build iOS (simulator)」會在 Mac 上編譯一次，確認專案沒有壞掉。上架步驟見 [app-store.md](app-store.md)。
 
 ## Google 地圖金鑰（App 版）
 
@@ -91,18 +93,22 @@ iOS 一定要在 **Mac + Xcode** 上建置，這個專案的雲端環境沒辦�
 - [x] 隱私權政策的聯絡 Email：Linslc99@gmail.com（商店的開發者聯絡 Email 也填這個）
 - [ ] 店家資料電話確認完成
 - [ ] Google 評分改為即時查詢或改成「在 Google 地圖看評論」（Google 條款不能長期儲存評分）
-- [x] 商店截圖、說明文字：Google Play 的部分見 [google-play.md](google-play.md)
+- [x] 商店截圖、說明文字：[google-play.md](google-play.md)、[app-store.md](app-store.md)
+- [x] 使用說明與聯絡頁（App Store 的支援網址）：<https://toastlin-spec.github.io/car-savior/support.html>
 
 ### Google Play
 
 - [ ] 開發者帳號（US$25 一次）。新的個人帳號要先找 **12 位測試者封閉測試 14 天**才能正式上架
-- [ ] 建立正式簽章用的 upload key（**不要放進 repo**，也不要用 `debug.keystore`），使用 Play App Signing
-- [ ] `versionCode` 目前由 GitHub Actions 的建置次數決定，正式版每次上傳都要比上一版大
+- [x] 正式版建置：Actions →「Build Android release」產生 AAB，`versionCode` 自動遞增（[android-release.md](android-release.md)）
+- [ ] 產生 upload key 並存進 GitHub Secrets（**不要放進 repo**，也不要用 `debug.keystore`），使用 Play App Signing
 - [ ] 定位權限：App 的精確位置只透過系統定位按鈕取得（`AndroidManifest.xml` 已設定 `onlyForLocationButton`），符合 Google Play 對「找附近」這類一次性定位的規定
 - [ ] 資料安全表單、內容分級、目標對象：答案見 [google-play.md](google-play.md#應用程式內容政策聲明)
 
 ### App Store
 
 - [ ] Apple Developer Program（US$99／年）
-- [ ] 審核 4.2「最低功能」：App 已有原生定位、相機、系統分享，不是單純包網頁
-- [ ] App 隱私權標籤：不收集資料；隱私權政策網址填上面那個
+- [x] 審核 4.2「最低功能」：App 已有原生定位、相機、系統分享，不是單純包網頁
+- [x] 審核人員在國外：按「用我的位置」會提示改選縣市（不會顯示空白結果）
+- [x] 出口合規：`Info.plist` 已設定 `ITSAppUsesNonExemptEncryption = NO`
+- [ ] App 隱私權標籤、年齡分級、審查備註：答案見 [app-store.md](app-store.md)
+- [ ] 在 Mac 上 Archive 並上傳（[app-store.md](app-store.md#六在-mac-上建置並上傳)）

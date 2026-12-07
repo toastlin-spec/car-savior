@@ -102,7 +102,7 @@ export function HomePage() {
           </p>
         )}
         <p className="footnote muted">
-          <a className="link" href="./privacy.html">隱私權政策</a>
+          <a className="link" href="./support.html">使用說明與聯絡</a>・<a className="link" href="./privacy.html">隱私權政策</a>
         </p>
       </main>
     </div>

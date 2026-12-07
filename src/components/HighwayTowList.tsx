@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { HighwayTow, LatLng, TowRegion } from '../types';
 import { telHref } from '../lib/links';
+import { isInTaiwan } from '../lib/geo';
 import { getHighwayTow, REGIONS, regionOf, towForRegion } from '../lib/rescue';
 import { PhoneIcon } from './Icons';
 import { LocateButton } from './LocateButton';
@@ -43,6 +44,11 @@ export function HighwayTowList({ origin }: { origin?: LatLng | null }) {
   const list = useMemo(() => (region ? towForRegion(getHighwayTow(), region, pos) : []), [region, pos]);
 
   const located = (p: LatLng) => {
+    if (!isInTaiwan(p)) {
+      setError('你的位置不在台灣，請直接選路段。');
+      return;
+    }
+    setError(null);
     setPos(p);
     const r = regionOf(p);
     if (r) setRegion(r);

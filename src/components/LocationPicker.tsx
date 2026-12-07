@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { Origin, ServiceType } from '../types';
 import { hasMapsKey } from '../lib/config';
-import { countyCenters } from '../lib/geo';
+import { countyCenters, isInTaiwan, OUTSIDE_TAIWAN } from '../lib/geo';
 import { DEFAULT_FILTERS, resultsPath } from '../lib/searchParams';
 import { getShops } from '../lib/shopRepository';
 import { AddressSearch } from './AddressSearch';
@@ -20,7 +20,11 @@ export function LocationPicker({ service }: { service: ServiceType }) {
 
   return (
     <div className="location-picker">
-      <LocateButton className="btn btn--cta" onLocated={(p) => go({ ...p, label: '你的位置' })} onError={setError}>
+      <LocateButton
+        className="btn btn--cta"
+        onLocated={(p) => (isInTaiwan(p) ? go({ ...p, label: '你的位置' }) : setError(OUTSIDE_TAIWAN))}
+        onError={setError}
+      >
         <LocateIcon width={24} height={24} />
         {service === 'rescue' ? '用我的位置找救援' : '用我的位置找店'}
       </LocateButton>

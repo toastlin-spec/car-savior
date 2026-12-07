@@ -144,13 +144,13 @@ Play Console 左側「政策 → 應用程式內容」，每一項都要完成�
 1. **建立開發人員帳戶**：個人帳戶 US$25（一次），要完成身分驗證
 2. **建立應用程式**：名稱、預設語言 zh-TW、應用程式、免費
 3. **填完上面的商店資訊和應用程式內容**
-4. **正式版 AAB**：需要 upload key 與正式版建置設定（還沒設定，不能用 repo 裡的測試簽章）
+4. **正式版 AAB**：產生 upload key、存進 GitHub Secrets，再用 Actions 建置，步驟見 [android-release.md](android-release.md)
 5. **封閉測試**：新的個人帳戶要找**至少 12 位測試人員，連續 14 天**都在測試名單裡，才能申請正式發布
 6. **申請正式版**：通過後送審，審核通常幾天
 
 ## 還需要準備
 
 - [ ] Google Play 開發人員帳戶
-- [ ] upload key 與正式版 AAB 建置（GitHub Actions 用 Secrets 保存簽章）
+- [ ] upload key：照 [android-release.md](android-release.md) 產生並存進 GitHub Secrets（建置流程已完成）
 - [ ] 12 位封閉測試人員的 Gmail
 - [ ] 店家電話確認（上架前店家資料要正確）

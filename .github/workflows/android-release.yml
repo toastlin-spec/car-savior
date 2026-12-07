@@ -1,0 +1,105 @@
+# 建置 Google Play 正式版：AAB（上傳 Google Play 用）＋ 同簽章的 APK（自己先裝來測）。
+# 用法：GitHub → Actions → 「Build Android release」→ Run workflow → 填版本號（例如 1.0.0）
+#       或推送 v1.0.0 這類 tag。
+# 簽章：upload key 存在 Secrets（設定方式見 docs/android-release.md），金鑰檔和密碼都不放進 repo。
+#       還沒設定時建置的是「未簽章」版本，只用來確認能不能建置，不能上傳 Google Play。
+name: Build Android release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: '版本號（商店上顯示，例如 1.0.0）'
+        required: true
+        default: '1.0.0'
+  push:
+    tags: ['v*']
+    # 改到正式版建置設定時，先確認還能建置
+    branches: [main]
+    paths:
+      - '.github/workflows/android-release.yml'
+      - 'android/app/build.gradle'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      # versionCode 用這個 workflow 的執行次數，每次都比上一次大（Google Play 規定）
+      - name: Version
+        env:
+          INPUT_VERSION: ${{ inputs.version_name }}
+        run: |
+          V="$INPUT_VERSION"
+          if [ -z "$V" ] && [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; fi
+          V="${V:-0.1.0}"
+          if ! [[ "$V" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then echo "::error::版本號要像 1.0.0：$V"; exit 1; fi
+          echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "版本 $V（versionCode $GITHUB_RUN_NUMBER）"
+
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY_APP }}
+          VITE_GOOGLE_MAPS_MAP_ID: ${{ secrets.VITE_GOOGLE_MAPS_MAP_ID }}
+      - run: npx cap sync android
+
+      - name: Upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::warning::還沒設定 upload key（ANDROID_UPLOAD_KEYSTORE_BASE64、ANDROID_UPLOAD_KEYSTORE_PASSWORD），這次是未簽章版本，不能上傳 Google Play。設定方式見 docs/android-release.md"
+            echo "SIGNED=no" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          echo "ANDROID_UPLOAD_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+          echo "SIGNED=yes" >> "$GITHUB_ENV"
+
+      - name: Build release AAB and APK
+        working-directory: android
+        env:
+          ANDROID_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_PASSWORD }}
+          ANDROID_UPLOAD_KEY_ALIAS: ${{ secrets.ANDROID_UPLOAD_KEY_ALIAS }}
+          ANDROID_UPLOAD_KEY_PASSWORD: ${{ secrets.ANDROID_UPLOAD_KEY_PASSWORD }}
+        run: ./gradlew bundleRelease assembleRelease --no-daemon
+
+      # 和 Google Play Console「應用程式完整性 → 上傳金鑰憑證」的 SHA-256 比對
+      - name: Show upload certificate
+        if: env.SIGNED == 'yes'
+        run: keytool -printcert -jarfile android/app/build/outputs/bundle/release/app-release.aab | grep -E 'Owner|SHA256'
+
+      - name: Remove key file
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: car-savior-${{ env.VERSION_NAME }}-${{ env.VERSION_CODE }}${{ env.SIGNED == 'yes' && '-release' || '-UNSIGNED' }}
+          path: |
+            android/app/build/outputs/bundle/release/*.aab
+            android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 90

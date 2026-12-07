@@ -14,6 +14,17 @@ export function distanceKm(a: LatLng, b: LatLng): number {
   return 2 * EARTH_RADIUS_KM * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
+// 台灣本島（含澎湖、綠島、蘭嶼）、金門、馬祖
+const TAIWAN_BOXES: [number, number, number, number][] = [
+  [21.8, 25.4, 119.2, 122.1],
+  [24.35, 24.6, 118.1, 118.5],
+  [25.9, 26.4, 119.85, 120.55],
+];
+/** 是否在台灣（店家資料只有台灣；在國外定位時請使用者改選縣市） */
+export const isInTaiwan = ({ lat, lng }: LatLng) =>
+  TAIWAN_BOXES.some(([s, n, w, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
+export const OUTSIDE_TAIWAN = '你的位置不在台灣。車主救星目前只收錄台灣的店家，請改用下方的「選擇所在縣市」。';
+
 export const HIGH_RATING = 4.5;
 export const EXPAND_RADIUS_KM = 20;
 /** 夜間 24 小時店面很少，搜尋範圍放寬到 30 公里 */
