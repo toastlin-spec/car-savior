@@ -101,6 +101,9 @@ export function HomePage() {
             收錄全台 {countPlaces(service)} 間{info.shortLabel}店家・資料查核日 {dataDateOf(service)}・價格與營業資訊以店家現場為準
           </p>
         )}
+        <p className="footnote muted">
+          <a className="link" href="./privacy.html">隱私權政策</a>
+        </p>
       </main>
     </div>
   );

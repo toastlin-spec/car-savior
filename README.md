@@ -185,9 +185,9 @@ scripts/
 | 階段 | 內容 |
 |---|---|
 | 0 原型 | 網頁版、靜態資料、Google 地圖、自我檢查；玻璃＋補胎＋道路救援三模組 |
-| **1 App 化（進行中）** | ✅ Android／iOS 專案、系統定位、拍照給店家估價（50 元硬幣比大小）、圖示與啟動畫面、Android APK 自動建置；⬜ 實機測試、iOS 在 Mac 上建置 |
+| **1 App 化（進行中）** | ✅ Android／iOS 專案、系統定位、拍照給店家估價（50 元硬幣比大小）、圖示與啟動畫面、Android APK 自動建置（固定測試簽章，可覆蓋安裝）、[隱私權政策頁](https://toastlin-spec.github.io/car-savior/privacy.html)；⬜ 實機測試、iOS 在 Mac 上建置 |
 | 2 後端 | Supabase（Postgres + PostGIS 半徑查詢）、店家認領與更新、車主實付價格與評價回報 |
-| 3 上架 | 隱私權政策頁、Apple Developer（US$99/年）、Google Play（US$25 一次）；Google Play 新個人帳號需 12 位測試者封閉測試 14 天 |
+| 3 上架 | 聯絡 Email、Apple Developer（US$99/年）、Google Play（US$25 一次）；Google Play 新個人帳號需 12 位測試者封閉測試 14 天 |
 | 4 擴充 | 更多原廠救援品牌、交流道提示、LINE 傳照片詢價、電瓶 |
 
 ## 已知限制與注意事項

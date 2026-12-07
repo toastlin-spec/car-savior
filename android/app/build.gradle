@@ -13,7 +13,8 @@ android {
     defaultConfig {
         applicationId "tw.carsavior.app"
         minSdkVersion rootProject.ext.minSdkVersion
-        versionCode 1
+        // 每次 GitHub Actions 建置自動加 1（本機建置是 1），新版才能直接覆蓋安裝舊版
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
         versionName "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -22,7 +23,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        // 測試版專用的固定簽章（公開在 repo 裡，只能用來簽 debug 版）。
+        // 每次建置都用同一把，新版 APK 才能直接覆蓋安裝。正式上架的 upload key 另外產生，絕對不要放進 repo。
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
         release {
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
