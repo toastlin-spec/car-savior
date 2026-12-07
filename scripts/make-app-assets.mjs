@@ -1,5 +1,6 @@
 // 由 public/icon.svg 的圖案產生 App 圖示與啟動畫面的原始圖（assets/*.png），
 // 再用 `npx capacitor-assets generate --ios --android` 產生各尺寸。
+// 也一併產生 Google Play 商店用的 512x512 圖示（store/google-play/icon-512.png）。
 import sharp from 'sharp';
 import { mkdirSync } from 'node:fs';
 
@@ -25,4 +26,7 @@ await Promise.all([
   out('splash.png', svg(pin(0.32), NAVY), 2732),
   out('splash-dark.png', svg(pin(0.32), NAVY), 2732),
 ]);
-console.log('assets/*.png 已產生');
+// Google Play 商店圖示：512x512、滿版（Google Play 會自己切圓角）
+mkdirSync('store/google-play', { recursive: true });
+await sharp(Buffer.from(svg(pin(0.9), NAVY)), { density: 72 }).resize(512, 512).png().toFile('store/google-play/icon-512.png');
+console.log('assets/*.png、store/google-play/icon-512.png 已產生');

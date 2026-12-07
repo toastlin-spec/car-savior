@@ -88,10 +88,10 @@ iOS 一定要在 **Mac + Xcode** 上建置，這個專案的雲端環境沒辦�
 
 - [ ] 確認 App ID（`tw.carsavior.app`）
 - [x] 隱私權政策網頁：<https://toastlin-spec.github.io/car-savior/privacy.html>（原始檔 `public/privacy.html`，App 首頁最下方也有連結）
-- [ ] 隱私權政策的聯絡方式：目前是 GitHub 專案頁，上架前改成專用的聯絡 Email（商店也要填一個開發者 Email）
+- [x] 隱私權政策的聯絡 Email：Linslc99@gmail.com（商店的開發者聯絡 Email 也填這個）
 - [ ] 店家資料電話確認完成
 - [ ] Google 評分改為即時查詢或改成「在 Google 地圖看評論」（Google 條款不能長期儲存評分）
-- [ ] 商店截圖、說明文字
+- [x] 商店截圖、說明文字：Google Play 的部分見 [google-play.md](google-play.md)
 
 ### Google Play
 
@@ -99,7 +99,7 @@ iOS 一定要在 **Mac + Xcode** 上建置，這個專案的雲端環境沒辦�
 - [ ] 建立正式簽章用的 upload key（**不要放進 repo**，也不要用 `debug.keystore`），使用 Play App Signing
 - [ ] `versionCode` 目前由 GitHub Actions 的建置次數決定，正式版每次上傳都要比上一版大
 - [ ] 定位權限：App 的精確位置只透過系統定位按鈕取得（`AndroidManifest.xml` 已設定 `onlyForLocationButton`），符合 Google Play 對「找附近」這類一次性定位的規定
-- [ ] 資料安全表單：位置（只在手機上計算距離，不收集）、照片（不收集）；隱私權政策網址填上面那個
+- [ ] 資料安全表單、內容分級、目標對象：答案見 [google-play.md](google-play.md#應用程式內容政策聲明)
 
 ### App Store
 

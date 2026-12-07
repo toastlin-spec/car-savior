@@ -45,3 +45,17 @@ export function isAccepted(key, entry, decisions) {
   if (d && (!d.placeId || d.placeId === entry.placeId)) return d.decision === 'accept';
   return entry.confidence === 'high' || entry.confidence === 'medium';
 }
+
+/** Google Places 的 place_id（ChIJ… 英數字串）。原始試算表有些是 15～16 位純數字，不是 place_id */
+export const isGooglePlaceId = (id) => !!id && /^[\w-]{20,}$/.test(id) && /[A-Za-z]/.test(id);
+
+/**
+ * 有座標、只補 place_id 的比對是否採用。
+ * 用錯會把車主導到別家店，所以只自動採用高信心；中信心要人工判斷（data/geocode-decisions.json）。
+ */
+export function isPlaceIdAccepted(key, entry, decisions) {
+  if (!entry?.placeId) return false;
+  const d = decisions[key];
+  if (d && (!d.placeId || d.placeId === entry.placeId)) return d.decision === 'accept';
+  return entry.confidence === 'high';
+}

@@ -3,7 +3,7 @@
 // 用法：npm run data
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { readCsv, shopKey } from './csv.mjs';
-import { loadDecisions, isAccepted } from './geocode-rules.mjs';
+import { loadDecisions, isAccepted, isGooglePlaceId, isPlaceIdAccepted } from './geocode-rules.mjs';
 import { parseInsurer, parseTowRows } from './rescue-data.mjs';
 
 const OUT = 'src/data/shops.json';
@@ -24,15 +24,23 @@ const isUnknown = (v) => !v || UNKNOWN.test(v);
 const num = (v) => (isUnknown(v) || Number.isNaN(Number(v)) ? null : Number(v));
 const text = (v) => (isUnknown(v) ? null : v);
 const phoneOf = (v) => (/^[\d-]+$/.test(v ?? '') ? v : null);
+// 試算表的 place_id 欄有些是純數字（不是 Google 的 place_id），當作沒有
+const placeIdOf = (v) => (isGooglePlaceId(text(v)) ? text(v) : null);
 
 const geocode = existsSync(GEOCODE_CACHE) ? JSON.parse(readFileSync(GEOCODE_CACHE, 'utf8')) : {};
 const decisions = loadDecisions();
 
 function withGeocode(shop, key) {
-  if (shop.lat != null) return { ...shop, coordSource: 'data', businessStatus: null };
   const g = geocode[key];
+  if (shop.lat != null) {
+    // 原資料有座標：座標照用，只補 Google 的 place_id（導航顯示店名）與營業狀態
+    if (!shop.placeId && g?.mode === 'placeId' && isPlaceIdAccepted(key, g, decisions)) {
+      return { ...shop, placeId: g.placeId, coordSource: 'data', businessStatus: g.businessStatus ?? null };
+    }
+    return { ...shop, coordSource: 'data', businessStatus: null };
+  }
   // 只有採用的 Google 比對才帶入 place_id 與營業狀態；不是同一家的不能把「歇業」套到這家店
-  if (g && isAccepted(key, g, decisions)) {
+  if (g && g.mode !== 'placeId' && isAccepted(key, g, decisions)) {
     return { ...shop, lat: g.lat, lng: g.lng, placeId: shop.placeId ?? g.placeId, coordSource: 'google', businessStatus: g.businessStatus ?? null };
   }
   if (g?.addressGeo?.lat != null) {
@@ -73,7 +81,7 @@ function glassShop(r, i, src) {
     services: ['glass'], kind: 'shop',
     county: r['縣市'], address: r['地址'],
     phone: phoneOf(r['電話']), phoneNote: phoneOf(r['電話']) ? null : text(r['電話']),
-    lat: num(r['緯度']), lng: num(r['經度']), placeId: text(r['place_id']),
+    lat: num(r['緯度']), lng: num(r['經度']), placeId: placeIdOf(r['place_id']),
     rating, reviewCount: num(r['評論數']), ratingSource,
     priceText: text(r['修補價格']), priceFrom: num(r['價格下限(NT$)']),
     hours: text(r['營業時間']), open24h: 'no', serviceArea: null,
@@ -128,7 +136,7 @@ function tireShop(r, i, src) {
     services: kind === 'shop' ? ['tire'] : ['tire', 'rescue'], kind,
     county: r['縣市'], address: r['地址'],
     phone: phoneOf(r['電話']), phoneNote: null,
-    lat: num(r['緯度']), lng: num(r['經度']), placeId: text(r['place_id']),
+    lat: num(r['緯度']), lng: num(r['經度']), placeId: placeIdOf(r['place_id']),
     rating, reviewCount: num(r['評論數']), ratingSource: rating == null ? null : 'Google',
     priceText: price, priceFrom: priceFromOf(price),
     hours: text(r['營業時間']), open24h: open24hOf(r),
@@ -161,7 +169,8 @@ for (const src of SOURCES) {
   const located = places.filter((s) => s.lat != null);
   const google = located.filter((s) => s.coordSource === 'google').length;
   const byAddress = located.filter((s) => s.coordSource === 'address').length;
-  console.log(`${src.service}: ${list.length} 筆（店面 ${places.length}，有座標 ${located.length}，其中 Google 比對 ${google}、地址推算 ${byAddress}；救援／專線 ${list.length - places.length}）`);
+  const withId = places.filter((s) => s.placeId).length;
+  console.log(`${src.service}: ${list.length} 筆（店面 ${places.length}，有座標 ${located.length}，其中 Google 比對 ${google}、地址推算 ${byAddress}；有 Google 店家編號 ${withId}；救援／專線 ${list.length - places.length}）`);
 }
 console.log(`→ ${OUT}`);
 

@@ -111,6 +111,8 @@ npm run data
 
 只有採用的比對才會帶入 Google 營業狀態：「永久歇業」不列出，「暫時歇業」排在營業中後面並提醒先致電。
 
+原資料有座標、但沒有 Google 店家編號（place_id）的店家，`npm run geocode` 也會在原座標附近查同名店家，**只補 place_id 與營業狀態，座標照用原資料**，讓導航目的地顯示店名。原始試算表的 `place_id` 欄有 176 筆是 15～16 位純數字，不是 Google 的 place_id，會當作沒有。用錯會把車主導到別家，所以只自動採用高信心（店名或門牌相符且離原座標 300 公尺內，或門牌相符 1.5 公里內）；中信心列在 `data/geocode-review.csv` 等人工判斷。
+
 依 Google 條款，座標最多快取 30 天，`place_id` 可永久保存。2026-12-03 查詢的座標請在 **2027-01-02 前**重查：
 
 ```bash
@@ -187,7 +189,7 @@ scripts/
 | 0 原型 | 網頁版、靜態資料、Google 地圖、自我檢查；玻璃＋補胎＋道路救援三模組 |
 | **1 App 化（進行中）** | ✅ Android／iOS 專案、系統定位、拍照給店家估價（50 元硬幣比大小）、圖示與啟動畫面、Android APK 自動建置（固定測試簽章，可覆蓋安裝）、[隱私權政策頁](https://toastlin-spec.github.io/car-savior/privacy.html)；⬜ 實機測試、iOS 在 Mac 上建置 |
 | 2 後端 | Supabase（Postgres + PostGIS 半徑查詢）、店家認領與更新、車主實付價格與評價回報 |
-| 3 上架 | 聯絡 Email、Apple Developer（US$99/年）、Google Play（US$25 一次）；Google Play 新個人帳號需 12 位測試者封閉測試 14 天 |
+| 3 上架 | ✅ 隱私權政策、[Google Play 商店資料與圖片](docs/google-play.md)；⬜ Google Play（US$25 一次）、正式版簽章、Apple Developer（US$99/年）；Google Play 新個人帳號需 12 位測試者封閉測試 14 天 |
 | 4 擴充 | 更多原廠救援品牌、交流道提示、LINE 傳照片詢價、電瓶 |
 
 ## 已知限制與注意事項
