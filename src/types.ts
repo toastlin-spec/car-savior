@@ -7,7 +7,7 @@ export type ShopKind = 'shop' | 'rescue' | 'oem' | 'hotline';
 /** 24 小時：官方明文或 Google 營業時間查證／店家自稱（要先致電）／否 */
 export type Open24h = 'verified' | 'claimed' | 'no';
 
-export type FilterKey = 'onsite' | 'hasPrice' | 'highRating' | 'openNow' | 'open24h';
+export type FilterKey = 'onsite' | 'hasPrice' | 'openNow' | 'open24h';
 
 export interface PriceTier {
   label: string;
@@ -41,7 +41,7 @@ export const SERVICES: Record<ServiceType, ServiceInfo> = {
     heroSub: '50 元硬幣大小內的破損通常能修補，約 NT$1,000 起，30 分鐘到 1 小時完成。',
     defaultPrice: '價格未公開・可來電詢價',
     onsiteLabel: '可到府',
-    filters: ['onsite', 'hasPrice', 'highRating'],
+    filters: ['onsite', 'hasPrice'],
     priceTiers: [
       { label: '牛眼（10 元硬幣內）', price: 'NT$800–1,000', note: '最常見' },
       { label: '星狀／複合（50 元硬幣內）', price: 'NT$1,000–1,500', note: '' },
@@ -143,10 +143,6 @@ export interface Shop {
   /** data＝原始資料、google＝Google 店家比對、address＝依地址推算 */
   coordSource: 'data' | 'google' | 'address' | null;
   businessStatus: string | null;
-  rating: number | null;
-  reviewCount: number | null;
-  /** 評分來源：Google / Facebook / PRO360 / 第三方網站 */
-  ratingSource: string | null;
   priceText: string | null;
   priceFrom: number | null;
   /** 營業時間原文 */

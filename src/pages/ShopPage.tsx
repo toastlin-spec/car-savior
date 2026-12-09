@@ -2,8 +2,8 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { ServiceType } from '../types';
 import { SERVICES } from '../types';
 import { AppHeader } from '../components/AppHeader';
+import { StarIcon } from '../components/Icons';
 import { PhotoShare } from '../components/PhotoShare';
-import { RatingBadge } from '../components/RatingBadge';
 import { ShopActions } from '../components/ShopActions';
 import { ShopTags, Warnings } from '../components/ShopTags';
 import { StatusBadge } from '../components/StatusBadge';
@@ -66,10 +66,12 @@ export function ShopPage() {
           <h1>{shop.name}</h1>
           {shop.hours || shop.open24h !== 'no' ? <StatusBadge status={status} /> : null}
           <div className="shop-card__meta">
-            <RatingBadge shop={shop} long />
             <ShopTags shop={shop} service={service} />
             {dist != null ? <span className="distance">距離 {formatDistance(dist)}</span> : null}
           </div>
+          <a className="shop-detail__reviews link" href={mapsSearchUrl(shop)} target="_blank" rel="noopener noreferrer">
+            <StarIcon width={16} height={16} /> 在 Google 地圖看評分與評論
+          </a>
           <Warnings shop={shop} />
           {service === 'tire' && isNight(now) ? (
             <p className="night-inline">🌙 夜間可能加價：先問清楚補胎價與換胎品牌價格，報價後再施工。</p>
@@ -110,7 +112,7 @@ export function ShopPage() {
             ) : null}
           </dl>
           <a className="link" href={mapsSearchUrl(shop)} target="_blank" rel="noopener noreferrer">
-            在 Google 地圖看照片與評論 ›
+            在 Google 地圖看照片、評分與評論 ›
           </a>
         </section>
 

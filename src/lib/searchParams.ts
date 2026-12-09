@@ -8,8 +8,9 @@ export interface SearchState {
   filters: Filters;
 }
 
-export const DEFAULT_FILTERS: Filters = { onsite: false, hasPrice: false, highRating: false, openNow: false, open24h: false };
-const FILTER_CODES: Record<FilterKey, string> = { onsite: 'onsite', hasPrice: 'price', highRating: 'rating', openNow: 'open', open24h: '24h' };
+export const DEFAULT_FILTERS: Filters = { onsite: false, hasPrice: false, openNow: false, open24h: false };
+// 舊網址的 f=rating（已移除的「4.5 星以上」）解析時會被忽略
+const FILTER_CODES: Record<FilterKey, string> = { onsite: 'onsite', hasPrice: 'price', openNow: 'open', open24h: '24h' };
 
 export function resultsPath(s: SearchState, tab?: string): string {
   const p = new URLSearchParams({

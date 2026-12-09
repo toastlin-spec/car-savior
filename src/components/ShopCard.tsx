@@ -3,9 +3,8 @@ import type { ServiceType, Shop } from '../types';
 import { SERVICES } from '../types';
 import type { OpenStatus } from '../lib/hours';
 import { formatDistance } from '../lib/geo';
-import { mapsLocationUrl } from '../lib/links';
-import { MapIcon } from './Icons';
-import { RatingBadge } from './RatingBadge';
+import { googlePlaceId, mapsLocationUrl } from '../lib/links';
+import { MapIcon, StarIcon } from './Icons';
 import { ShopActions } from './ShopActions';
 import { ShopTags, Warnings } from './ShopTags';
 import { StatusBadge } from './StatusBadge';
@@ -40,6 +39,8 @@ export const ShopCard = forwardRef<HTMLLIElement, Props>(function ShopCard(
   ref,
 ) {
   const mapUrl = mapsLocationUrl(shop);
+  // 有 Google 店家編號：開到店家頁，看即時的評分與評論（App 不儲存評分）
+  const hasReviews = googlePlaceId(shop) != null;
   return (
     <li
       ref={ref}
@@ -54,15 +55,21 @@ export const ShopCard = forwardRef<HTMLLIElement, Props>(function ShopCard(
         </div>
         {status ? <StatusBadge status={status} hideUnknown={service === 'glass'} /> : null}
         <div className="shop-card__meta">
-          <RatingBadge shop={shop} />
           <ShopTags shop={shop} service={service} beyondRadius={beyondRadius} />
         </div>
         <p className="shop-card__price"><PriceLine shop={shop} service={service} /></p>
         <p className="shop-card__addr muted">{shop.county}{shop.address}</p>
       </button>
       {mapUrl ? (
-        <a className="shop-card__map link" href={mapUrl} target="_blank" rel="noopener noreferrer" aria-label={`在 Google 地圖上看 ${shop.name} 的位置`}>
-          <MapIcon width={16} height={16} /> 在地圖上看
+        <a
+          className="shop-card__map link"
+          href={mapUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={hasReviews ? `在 Google 地圖看 ${shop.name} 的評分與評論` : `在 Google 地圖上看 ${shop.name} 的位置`}
+        >
+          {hasReviews ? <StarIcon width={16} height={16} /> : <MapIcon width={16} height={16} />}
+          {hasReviews ? 'Google 評分與評論' : '在地圖上看'}
         </a>
       ) : null}
       <Warnings shop={shop} />

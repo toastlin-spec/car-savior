@@ -10,7 +10,7 @@ const shops = shopsJson as Shop[];
 const base: Shop = {
   id: 'X', name: 'X', brand: '個體戶', category: null, services: ['glass'], kind: 'shop', county: '台中市', address: 'A',
   phone: '0900-000-000', phoneNote: null, lat: null, lng: null, placeId: null, coordSource: null, businessStatus: null,
-  rating: null, reviewCount: null, ratingSource: null, priceText: null, priceFrom: null, hours: null, open24h: 'no',
+  priceText: null, priceFrom: null, hours: null, open24h: 'no',
   serviceArea: null, onsite: false, onsiteNote: null, memberOnly: false, warnings: [], note: null, source: null, dataDate: '2026-12-03',
 };
 const tw = (iso: string) => new Date(`${iso}+08:00`);
@@ -47,17 +47,17 @@ describe('searchShops（玻璃）', () => {
     expect(res.results).toHaveLength(1);
   });
 
-  it('篩選：可到府／有公開價／4.5 星以上', () => {
+  it('篩選：可到府／有公開價', () => {
     const list = [
       { ...base, id: 'a', lat: 24, lng: 121, onsite: true },
       { ...base, id: 'b', lat: 24, lng: 121, priceFrom: 1000 },
-      { ...base, id: 'c', lat: 24, lng: 121, rating: 4.6 },
+      { ...base, id: 'c', lat: 24, lng: 121 },
     ];
     const ids = (f: Partial<typeof DEFAULT_FILTERS>) =>
       searchShops(list, { lat: 24, lng: 121 }, { service: 'glass', radiusKm: 5, filters: { ...DEFAULT_FILTERS, ...f }, now: DAY }).results.map((x) => x.shop.id);
     expect(ids({ onsite: true })).toEqual(['a']);
     expect(ids({ hasPrice: true })).toEqual(['b']);
-    expect(ids({ highRating: true })).toEqual(['c']);
+    expect(ids({})).toHaveLength(3);
   });
 
   it('沒有座標的同縣市店家放進 unlocated', () => {
@@ -154,14 +154,12 @@ describe('searchShops（補胎）', () => {
 });
 
 describe('compareResults', () => {
-  it('同一公里級距內評分高者在前', () => {
-    expect(compareResults(r({ rating: 4.0 }, 2.1), r({ rating: 4.9 }, 2.8))).toBeGreaterThan(0);
+  it('同一公里級距內有公開價者在前，再比距離', () => {
+    expect(compareResults(r({}, 2.1), r({ priceFrom: 1000 }, 2.8))).toBeGreaterThan(0);
+    expect(compareResults(r({}, 2.1), r({}, 2.8))).toBeLessThan(0);
   });
-  it('評論數少的高分不會壓過評論數多的店', () => {
-    expect(compareResults(r({ rating: 4.3, reviewCount: 31 }, 2.3), r({ rating: 5.0, reviewCount: 1 }, 2.9))).toBeLessThan(0);
-  });
-  it('不同級距時近的在前，不管評分', () => {
-    expect(compareResults(r({ rating: 3.0 }, 1.2), r({ rating: 5.0 }, 2.2))).toBeLessThan(0);
+  it('不同級距時近的在前，不管有沒有公開價', () => {
+    expect(compareResults(r({}, 1.2), r({ priceFrom: 1000 }, 2.2))).toBeLessThan(0);
   });
   it('營業中優先於未知、未知優先於已打烊', () => {
     expect(compareResults(r({}, 9, open), r({}, 1, unknown))).toBeLessThan(0);
@@ -170,6 +168,13 @@ describe('compareResults', () => {
 });
 
 describe('資料完整性', () => {
+  it('App 資料不儲存評分（Google 條款），改連到 Google 地圖看即時評分', () => {
+    for (const s of shops) {
+      expect(s).not.toHaveProperty('rating');
+      expect(s).not.toHaveProperty('reviewCount');
+    }
+  });
+
   it('每筆都有 id、店名、縣市、服務類別，id 不重複', () => {
     expect(new Set(shops.map((s) => s.id)).size).toBe(shops.length);
     for (const s of shops) {

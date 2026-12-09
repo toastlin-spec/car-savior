@@ -1,6 +1,5 @@
 import type { FilterKey, Filters, ServiceType } from '../types';
 import { SERVICES } from '../types';
-import { HIGH_RATING } from '../lib/geo';
 
 interface Props {
   service: ServiceType;
@@ -14,7 +13,6 @@ export function FilterBar({ service, radiusKm, filters, onRadius, onFilters }: P
   const LABELS: Record<FilterKey, string> = {
     onsite: SERVICES[service].onsiteLabel,
     hasPrice: '有公開價',
-    highRating: `${HIGH_RATING} 星以上`,
     openNow: '營業中',
     open24h: '24 小時',
   };

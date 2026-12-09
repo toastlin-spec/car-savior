@@ -92,7 +92,7 @@ iOS 一定要在 **Mac + Xcode** 上建置，這個專案的雲端環境沒辦�
 - [x] 隱私權政策網頁：<https://toastlin-spec.github.io/car-savior/privacy.html>（原始檔 `public/privacy.html`，App 首頁最下方也有連結）
 - [x] 隱私權政策的聯絡 Email：Linslc99@gmail.com（商店的開發者聯絡 Email 也填這個）
 - [ ] 店家資料電話確認完成
-- [ ] Google 評分改為即時查詢或改成「在 Google 地圖看評論」（Google 條款不能長期儲存評分）
+- [x] Google 評分：App 不儲存評分，改成「Google 評分與評論」連結（Google 條款不能長期儲存評分）
 - [x] 商店截圖、說明文字：[google-play.md](google-play.md)、[app-store.md](app-store.md)
 - [x] 使用說明與聯絡頁（App Store 的支援網址）：<https://toastlin-spec.github.io/car-savior/support.html>
 

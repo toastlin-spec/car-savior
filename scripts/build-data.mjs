@@ -7,6 +7,8 @@ import { loadDecisions, isAccepted, isGooglePlaceId, isPlaceIdAccepted } from '.
 import { parseInsurer, parseTowRows } from './rescue-data.mjs';
 
 const OUT = 'src/data/shops.json';
+// 試算表的「Google評分」「評論數」欄不輸出到 App：Google 條款不能長期儲存評分，
+// App 改成連到 Google 地圖看即時的評分與評論。
 const RESCUE = {
   insurers: { file: 'data/rescue-insurers.csv', out: 'src/data/insurers.json', dataDate: '2026-12-04' },
   tow: { file: 'data/rescue-highway-tow.csv', out: 'src/data/highway-tow.json', dataDate: '2026-12-04' },
@@ -71,10 +73,7 @@ const publicNote = (note) => {
 
 /* ---------- 玻璃 ---------- */
 function glassShop(r, i, src) {
-  const rating = num(r['Google評分']);
   const note = r['備註'] ?? '';
-  const ratingSource = rating == null ? null
-    : /PRO360/.test(note) ? 'PRO360' : /FB/.test(note) ? 'Facebook' : /findglocal|第三方/.test(note) ? '第三方網站' : 'Google';
   const base = {
     id: r.shop_id || `${src.idPrefix}-${String(i + 1).padStart(4, '0')}`,
     name: r['店名'], brand: r['品牌'], category: r['品牌'] === '個體戶' ? null : r['品牌'],
@@ -82,7 +81,6 @@ function glassShop(r, i, src) {
     county: r['縣市'], address: r['地址'],
     phone: phoneOf(r['電話']), phoneNote: phoneOf(r['電話']) ? null : text(r['電話']),
     lat: num(r['緯度']), lng: num(r['經度']), placeId: placeIdOf(r['place_id']),
-    rating, reviewCount: num(r['評論數']), ratingSource,
     priceText: text(r['修補價格']), priceFrom: num(r['價格下限(NT$)']),
     hours: text(r['營業時間']), open24h: 'no', serviceArea: null,
     onsite: (r['到府服務'] ?? '').startsWith('是'), onsiteNote: text(r['到府服務']),
@@ -127,7 +125,6 @@ function tireShop(r, i, src) {
   const note = r['備註'] ?? '';
   const price = text(r['補胎價格']);
   const chain = CHAINS.find((c) => r['店名'].includes(c));
-  const rating = num(r['Google評分']);
   const onsite = kind === 'shop' && ONSITE.test(`${r['店名']} ${note} ${price ?? ''}`);
   const base = {
     id: `${src.idPrefix}-${String(i + 1).padStart(4, '0')}`,
@@ -137,7 +134,6 @@ function tireShop(r, i, src) {
     county: r['縣市'], address: r['地址'],
     phone: phoneOf(r['電話']), phoneNote: null,
     lat: num(r['緯度']), lng: num(r['經度']), placeId: placeIdOf(r['place_id']),
-    rating, reviewCount: num(r['評論數']), ratingSource: rating == null ? null : 'Google',
     priceText: price, priceFrom: priceFromOf(price),
     hours: text(r['營業時間']), open24h: open24hOf(r),
     serviceArea: kind === 'shop' ? null : serviceAreaOf(r['縣市'], r['地址'], note),

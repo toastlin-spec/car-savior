@@ -25,7 +25,6 @@ export const isInTaiwan = ({ lat, lng }: LatLng) =>
   TAIWAN_BOXES.some(([s, n, w, e]) => lat >= s && lat <= n && lng >= w && lng <= e);
 export const OUTSIDE_TAIWAN = '你的位置不在台灣。車主救星目前只收錄台灣的店家，請改用下方的「選擇所在縣市」。';
 
-export const HIGH_RATING = 4.5;
 export const EXPAND_RADIUS_KM = 20;
 /** 夜間 24 小時店面很少，搜尋範圍放寬到 30 公里 */
 export const NIGHT_24H_RADIUS_KM = 30;
@@ -51,22 +50,9 @@ export function statusOf(shop: Shop, now: Date): OpenStatus {
 export function matchesFilters(shop: Shop, f: Filters, status?: OpenStatus): boolean {
   if (f.onsite && !shop.onsite) return false;
   if (f.hasPrice && shop.priceFrom == null) return false;
-  if (f.highRating && (shop.rating == null || shop.rating < HIGH_RATING)) return false;
   if (f.open24h && shop.open24h === 'no') return false;
   if (f.openNow && !(status && (status.state === 'open' || status.state === 'closing'))) return false;
   return true;
-}
-
-/**
- * 排序用的評分：依評論數加權（貝氏平均），避免「5.0 分只有 1 則」壓過「4.3 分有 31 則」。
- * 先假設每間店有 PRIOR_COUNT 則 PRIOR_RATING 分的評論，評論越多越接近真實分數。
- */
-const PRIOR_RATING = 4.0;
-const PRIOR_COUNT = 5;
-export function weightedRating(shop: Shop): number {
-  if (shop.rating == null) return 0;
-  const n = shop.reviewCount ?? 1;
-  return (shop.rating * n + PRIOR_RATING * PRIOR_COUNT) / (n + PRIOR_COUNT);
 }
 
 /** 營業中 → 時間未知 → 已打烊 */
@@ -74,7 +60,8 @@ const STATUS_GROUP = { open: 0, closing: 0, unknown: 1, paused: 1, closed: 2 } a
 
 /**
  * 排序：先看營業狀態（營業中優先），再看距離。
- * 距離以 1 公里為一級距，同一級距內評分高、有公開價者在前，最後再比距離。
+ * 距離以 1 公里為一級距，同一級距內有公開價者在前，最後再比距離。
+ * （不用評分排序：Google 條款不能長期儲存評分，App 改連到 Google 地圖看即時評分）
  */
 export function compareResults(a: ShopResult, b: ShopResult): number {
   const ga = STATUS_GROUP[a.status.state];
@@ -83,9 +70,6 @@ export function compareResults(a: ShopResult, b: ShopResult): number {
   const bandA = Math.floor(a.distanceKm);
   const bandB = Math.floor(b.distanceKm);
   if (bandA !== bandB) return bandA - bandB;
-  const ratingA = weightedRating(a.shop);
-  const ratingB = weightedRating(b.shop);
-  if (ratingA !== ratingB) return ratingB - ratingA;
   const priceA = a.shop.priceFrom != null ? 1 : 0;
   const priceB = b.shop.priceFrom != null ? 1 : 0;
   if (priceA !== priceB) return priceB - priceA;
