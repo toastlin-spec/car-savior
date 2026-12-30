@@ -3925,8 +3925,8 @@
   "address": "內湖區行忠路69號",
   "phone": "02-8979-4999",
   "phoneNote": null,
-  "lat": 25.0659438,
-  "lng": 121.578187,
+  "lat": 25.065861599999998,
+  "lng": 121.57815679999999,
   "placeId": null,
   "priceText": null,
   "priceFrom": null,
@@ -10502,8 +10502,10 @@
   "source": "Google 地圖／官網／社群",
   "dataDate": "2026-12-03",
   "coordSource": "google",
-  "businessStatus": "OPERATIONAL",
-  "warnings": []
+  "businessStatus": "CLOSED_TEMPORARILY",
+  "warnings": [
+   "Google 地圖顯示「暫時歇業」，出發前務必先致電確認。"
+  ]
  },
  {
   "id": "TIRE-0231",
